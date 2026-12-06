@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CurrentChoice",
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "phase": {
+      "const": "main"
+    },
+    "node_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "option_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "option_id",
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "submitted": {
+      "type": "boolean"
+    },
+    "waiting_for_players": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      }
+    }
+  },
+  "required": [
+    "run_id",
+    "revision",
+    "phase",
+    "node_id",
+    "prompt",
+    "options",
+    "submitted",
+    "waiting_for_players"
+  ],
+  "additionalProperties": false
+}

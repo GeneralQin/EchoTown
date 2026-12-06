@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>回声小镇 · 支线过渡</title>
+<link rel="stylesheet" href="./transition.css">
+<script defer src="/bridge/seat.js"></script>
+</head>
+<body>
+<main class="stage">
+<article class="card" aria-label="支线过渡">
+<header class="head">
+<p class="eyebrow"><i aria-hidden="true"></i>档案馆支线</p>
+<p class="progress"><span id="progress-text">1 / 2</span><span class="dots" aria-hidden="true"><i data-on="true"></i><i data-on="false"></i></span></p>
+</header>
+
+<section class="page" data-page>
+<h1 tabindex="-1">主线已经结束</h1>
+<p id="role-line" class="role-line" hidden>你的角色：<span id="role-name"></span></p>
+<p>两位玩家的五轮选择已经完成。系统已把你在主线中的选择提取为角色的性格：基础性格保持不变，选择带来的变化记在角色当前的性格里。</p>
+<p>接下来，居民和教师会带着更新后的性格进入档案馆支线，依据各自掌握的消息做出决定。其他角色随剧情出场。你可以通过 AI 透视镜观察整个过程。</p>
+</section>
+
+<section class="page" data-page hidden>
+<h1 tabindex="-1">消息在传递中可能走样</h1>
+<p>角色之间互相转述消息时，每一步都可能发生概率失真。同一条消息可能原样保留，也可能被省略、弱化、推断补全、夸大，或者被加上一句评价。</p>
+<ul class="tags" aria-label="可能发生的失真">
+<li>原样</li><li>省略</li><li>弱化</li><li>推断</li><li>夸大</li><li>添加评价</li>
+</ul>
+<p>说话角色当前的性格会影响各种转述结果的概率。请观看消息在角色之间的传播过程，留意每一步改了什么。</p>
+</section>
+
+<footer class="actions">
+<button type="button" id="prev" class="btn btn--ghost" hidden>上一页</button>
+<button type="button" id="next" class="btn btn--primary">下一页</button>
+<a id="enter" class="btn btn--primary" href="/branch/" hidden>进入支线</a>
+</footer>
+<p class="hint">键盘：Enter 或 → 下一页，← 上一页。</p>
+</article>
+</main>
+<script src="./transition.js"></script>
+</body>
+</html>

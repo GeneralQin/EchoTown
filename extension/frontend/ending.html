@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>回声小镇 · 支线结局</title>
+<link rel="stylesheet" href="./branch.css">
+<link rel="stylesheet" href="./ending.css">
+<script defer src="./ending.js"></script>
+<script defer src="/bridge/seat.js"></script>
+</head>
+<body>
+<div class="veil" aria-hidden="true"></div>
+<main class="ending">
+<p class="eyebrow"><i aria-hidden="true"></i><span>档案馆支线 · 结局</span></p>
+<h1 id="title" class="reveal" style="--delay:.2s">读取中</h1>
+<p id="status" class="status-line reveal" style="--delay:.5s" role="status">正在读取本局结果…</p>
+<p id="stage-notice" class="lede reveal" style="--delay:.5s" hidden></p>
+<p id="error" class="alert" role="alert" hidden></p>
+<section id="outcome" class="reveal" style="--delay:.9s" aria-label="本局结局" hidden>
+<div class="outcome-card"><p id="outcome-text" class="outcome-text"></p></div>
+</section>
+<section id="summary" class="panel-card reveal" style="--delay:1.1s" aria-labelledby="summary-title" hidden>
+<h2 id="summary-title">三幕小结</h2>
+<div id="acts"></div>
+</section>
+<section id="choices" class="panel-card reveal" style="--delay:1.2s" aria-labelledby="choices-title" hidden>
+<h2 id="choices-title">主线中的选择</h2>
+<ol id="choice-list" class="choice-list"></ol>
+<p id="choice-empty" class="none" hidden>未记录主线选择。</p>
+</section>
+<section id="stats" class="panel-card reveal" style="--delay:1.3s" aria-labelledby="stats-title" hidden>
+<h2 id="stats-title">本局行动来源</h2>
+<dl id="stat-grid" class="stat-grid"></dl>
+<div id="stat-notes" class="stat-notes"></div>
+</section>
+<nav id="actions" class="ending-actions reveal" style="--delay:1.4s" aria-label="结局操作" hidden></nav>
+</main>
+</body>
+</html>

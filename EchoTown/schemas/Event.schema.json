@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Event",
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tick": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "phase": {
+      "enum": [
+        "waiting",
+        "main",
+        "branch",
+        "finished"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "live",
+        "rules"
+      ]
+    },
+    "llm_used": {
+      "type": "boolean"
+    },
+    "type": {
+      "enum": [
+        "phase_change",
+        "player_ready",
+        "player_choice",
+        "trait_change",
+        "handoff",
+        "observe",
+        "message",
+        "belief_change",
+        "judgment",
+        "decision",
+        "action",
+        "correction",
+        "llm_fallback",
+        "control"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "run_id",
+    "seq",
+    "revision",
+    "tick",
+    "phase",
+    "mode",
+    "llm_used",
+    "type",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "llm_fallback"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "decision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "attempt": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "before": {
+                "enum": [
+                  "live",
+                  "rules"
+                ]
+              },
+              "after": {
+                "enum": [
+                  "live",
+                  "rules"
+                ]
+              },
+              "elapsed_ms": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "decision_id",
+              "attempt",
+              "reason",
+              "before",
+              "after"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

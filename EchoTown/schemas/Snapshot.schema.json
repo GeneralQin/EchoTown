@@ -1,0 +1,326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Snapshot",
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tick": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "phase": {
+      "enum": [
+        "waiting",
+        "main",
+        "branch",
+        "finished"
+      ]
+    },
+    "paused": {
+      "type": "boolean"
+    },
+    "mode": {
+      "enum": [
+        "live",
+        "rules"
+      ]
+    },
+    "llm_ok": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "decision_pending": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "required_players": {
+      "const": 2
+    },
+    "players": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "player_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "char_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "ready": {
+            "type": "boolean"
+          },
+          "choice_submitted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "player_id",
+          "char_id",
+          "ready",
+          "choice_submitted"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "properties": {
+          "char_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "name": {
+            "type": "string"
+          },
+          "owner_player_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "controller": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "action_now": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "char_id",
+          "name",
+          "owner_player_id",
+          "controller",
+          "location",
+          "action_now"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "main_node_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pending_players": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      }
+    },
+    "new_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tick": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "phase": {
+            "enum": [
+              "waiting",
+              "main",
+              "branch",
+              "finished"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "live",
+              "rules"
+            ]
+          },
+          "llm_used": {
+            "type": "boolean"
+          },
+          "type": {
+            "enum": [
+              "phase_change",
+              "player_ready",
+              "player_choice",
+              "trait_change",
+              "handoff",
+              "observe",
+              "message",
+              "belief_change",
+              "judgment",
+              "decision",
+              "action",
+              "correction",
+              "llm_fallback",
+              "control"
+            ]
+          },
+          "payload": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "seq",
+          "revision",
+          "tick",
+          "phase",
+          "mode",
+          "llm_used",
+          "type",
+          "payload"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "llm_fallback"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "payload": {
+                  "type": "object",
+                  "properties": {
+                    "decision_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "attempt": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "before": {
+                      "enum": [
+                        "live",
+                        "rules"
+                      ]
+                    },
+                    "after": {
+                      "enum": [
+                        "live",
+                        "rules"
+                      ]
+                    },
+                    "elapsed_ms": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "decision_id",
+                    "attempt",
+                    "reason",
+                    "before",
+                    "after"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    }
+  },
+  "required": [
+    "run_id",
+    "revision",
+    "seq",
+    "tick",
+    "phase",
+    "paused",
+    "mode",
+    "llm_ok",
+    "decision_pending",
+    "required_players",
+    "players",
+    "characters",
+    "main_node_id",
+    "pending_players",
+    "new_events"
+  ],
+  "additionalProperties": false
+}

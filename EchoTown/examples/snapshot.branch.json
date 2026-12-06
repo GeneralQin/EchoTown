@@ -1,0 +1,75 @@
+{
+  "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+  "revision": 7,
+  "seq": 15,
+  "tick": 2,
+  "phase": "branch",
+  "paused": false,
+  "mode": "rules",
+  "llm_ok": null,
+  "decision_pending": null,
+  "required_players": 2,
+  "players": [
+    {
+      "player_id": "p1",
+      "char_id": "c1",
+      "ready": true,
+      "choice_submitted": false
+    },
+    {
+      "player_id": "p2",
+      "char_id": "c2",
+      "ready": true,
+      "choice_submitted": false
+    }
+  ],
+  "characters": [
+    {
+      "char_id": "c1",
+      "name": "技术角色1",
+      "owner_player_id": "p1",
+      "controller": "ai",
+      "location": "lab",
+      "action_now": null
+    },
+    {
+      "char_id": "c2",
+      "name": "技术角色2",
+      "owner_player_id": "p2",
+      "controller": "ai",
+      "location": "lab",
+      "action_now": null
+    },
+    {
+      "char_id": "c3",
+      "name": "技术角色3",
+      "owner_player_id": null,
+      "controller": "ai",
+      "location": "lab",
+      "action_now": null
+    },
+    {
+      "char_id": "c4",
+      "name": "技术角色4",
+      "owner_player_id": null,
+      "controller": "ai",
+      "location": "lab",
+      "action_now": null
+    },
+    {
+      "char_id": "c5",
+      "name": "技术角色5",
+      "owner_player_id": null,
+      "controller": "ai",
+      "location": "lab",
+      "action_now": null
+    }
+  ],
+  "main_node_id": null,
+  "pending_players": [],
+  "new_events": [],
+  "resources": {
+    "fixture_alerts": 0,
+    "fixture_resolved": 0
+  }
+}

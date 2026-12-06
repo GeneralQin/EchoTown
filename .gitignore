@@ -1,0 +1,17 @@
+.venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+.vite/
+/EchoTown/web/dist/
+/extension/bridge/town.js
+/extension/saves/
+runs/
+.env
+.env.*
+*.py[cod]
+*.log
+*.jsonl
+*.zip
+*.key
+*.pem

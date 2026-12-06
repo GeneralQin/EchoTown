@@ -1,0 +1,166 @@
+{
+  "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+  "revision": 47,
+  "seq": 136,
+  "tick": 22,
+  "phase": "finished",
+  "paused": false,
+  "mode": "rules",
+  "llm_ok": null,
+  "decision_pending": null,
+  "required_players": 2,
+  "players": [
+    {
+      "player_id": "p1",
+      "char_id": "c1",
+      "ready": true,
+      "choice_submitted": false
+    },
+    {
+      "player_id": "p2",
+      "char_id": "c2",
+      "ready": true,
+      "choice_submitted": false
+    }
+  ],
+  "characters": [
+    {
+      "char_id": "c1",
+      "name": "技术角色1",
+      "owner_player_id": "p1",
+      "controller": "ai",
+      "location": "lab",
+      "action_now": {
+        "action_id": "action_0016",
+        "actor": "c1",
+        "type": "share",
+        "target": "c3",
+        "place": "lab",
+        "source_belief": "belief_0010",
+        "because": [
+          "belief_0010"
+        ],
+        "decision_id": "decision_0016",
+        "decision_source": "rules",
+        "tick": 18,
+        "result": {
+          "msg_id": "msg_0012",
+          "listener_belief": "belief_0014"
+        },
+        "status": "executed"
+      }
+    },
+    {
+      "char_id": "c2",
+      "name": "技术角色2",
+      "owner_player_id": "p2",
+      "controller": "ai",
+      "location": "lab",
+      "action_now": {
+        "action_id": "action_0017",
+        "actor": "c2",
+        "type": "share",
+        "target": "c3",
+        "place": "lab",
+        "source_belief": "belief_0006",
+        "because": [
+          "belief_0006"
+        ],
+        "decision_id": "decision_0017",
+        "decision_source": "rules",
+        "tick": 19,
+        "result": {
+          "msg_id": "msg_0013",
+          "listener_belief": "belief_0014"
+        },
+        "status": "executed"
+      }
+    },
+    {
+      "char_id": "c3",
+      "name": "技术角色3",
+      "owner_player_id": null,
+      "controller": "ai",
+      "location": "lab",
+      "action_now": {
+        "action_id": "action_0018",
+        "actor": "c3",
+        "type": "act",
+        "target": null,
+        "place": "lab",
+        "source_belief": "belief_0014",
+        "because": [
+          "belief_0014"
+        ],
+        "decision_id": "decision_0018",
+        "decision_source": "rules",
+        "tick": 20,
+        "result": {
+          "resource": "fixture_resolved",
+          "before": 0,
+          "after": 1
+        },
+        "status": "executed"
+      }
+    },
+    {
+      "char_id": "c4",
+      "name": "技术角色4",
+      "owner_player_id": null,
+      "controller": "ai",
+      "location": "lab",
+      "action_now": {
+        "action_id": "action_0019",
+        "actor": "c4",
+        "type": "share",
+        "target": "c3",
+        "place": "lab",
+        "source_belief": "belief_0009",
+        "because": [
+          "belief_0009"
+        ],
+        "decision_id": "decision_0019",
+        "decision_source": "rules",
+        "tick": 21,
+        "result": {
+          "msg_id": "msg_0014",
+          "listener_belief": "belief_0014"
+        },
+        "status": "executed"
+      }
+    },
+    {
+      "char_id": "c5",
+      "name": "技术角色5",
+      "owner_player_id": null,
+      "controller": "ai",
+      "location": "lab",
+      "action_now": {
+        "action_id": "action_0020",
+        "actor": "c5",
+        "type": "share",
+        "target": "c2",
+        "place": "lab",
+        "source_belief": "belief_0011",
+        "because": [
+          "belief_0011"
+        ],
+        "decision_id": "decision_0020",
+        "decision_source": "rules",
+        "tick": 22,
+        "result": {
+          "msg_id": "msg_0015",
+          "listener_belief": "belief_0006"
+        },
+        "status": "executed"
+      }
+    }
+  ],
+  "main_node_id": null,
+  "pending_players": [],
+  "new_events": [],
+  "resources": {
+    "fixture_alerts": 0,
+    "fixture_resolved": 1
+  }
+}

@@ -1,0 +1,6194 @@
+[
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 1,
+    "revision": 1,
+    "tick": 0,
+    "phase": "waiting",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "reset",
+      "seed": 7
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 2,
+    "revision": 2,
+    "tick": 0,
+    "phase": "waiting",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "join",
+      "player_id": "p1",
+      "char_id": "c1"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 3,
+    "revision": 3,
+    "tick": 0,
+    "phase": "waiting",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "player_ready",
+    "payload": {
+      "player_id": "p1",
+      "char_id": "c1"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 4,
+    "revision": 4,
+    "tick": 0,
+    "phase": "waiting",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "join",
+      "player_id": "p2",
+      "char_id": "c2"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 5,
+    "revision": 5,
+    "tick": 0,
+    "phase": "waiting",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "player_ready",
+    "payload": {
+      "player_id": "p2",
+      "char_id": "c2"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 6,
+    "revision": 5,
+    "tick": 0,
+    "phase": "main",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "phase_change",
+    "payload": {
+      "before": "waiting",
+      "after": "main",
+      "node_id": "node_1",
+      "choice_id": null
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 7,
+    "revision": 6,
+    "tick": 1,
+    "phase": "main",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "player_choice",
+    "payload": {
+      "choice_id": "choice_0001",
+      "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+      "player_id": "p1",
+      "char_id": "c1",
+      "node_id": "node_1",
+      "option_id": "careful",
+      "request_id": "p1:node_1",
+      "tick": 1
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 8,
+    "revision": 6,
+    "tick": 1,
+    "phase": "main",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "trait_change",
+    "payload": {
+      "change_id": "change_0001",
+      "char_id": "c1",
+      "choice_id": "choice_0001",
+      "before": {
+        "fixture_care": 0.4,
+        "fixture_energy": 0.5
+      },
+      "requested_delta": {
+        "fixture_care": 0.4
+      },
+      "after": {
+        "fixture_care": 0.8,
+        "fixture_energy": 0.5
+      },
+      "tick": 1
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 9,
+    "revision": 7,
+    "tick": 2,
+    "phase": "main",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "player_choice",
+    "payload": {
+      "choice_id": "choice_0002",
+      "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+      "player_id": "p2",
+      "char_id": "c2",
+      "node_id": "node_1",
+      "option_id": "careful",
+      "request_id": "p2:node_1",
+      "tick": 2
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 10,
+    "revision": 7,
+    "tick": 2,
+    "phase": "main",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "trait_change",
+    "payload": {
+      "change_id": "change_0002",
+      "char_id": "c2",
+      "choice_id": "choice_0002",
+      "before": {
+        "fixture_care": 0.4,
+        "fixture_energy": 0.5
+      },
+      "requested_delta": {
+        "fixture_care": 0.4
+      },
+      "after": {
+        "fixture_care": 0.8,
+        "fixture_energy": 0.5
+      },
+      "tick": 2
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 11,
+    "revision": 7,
+    "tick": 2,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "handoff",
+    "payload": {
+      "char_id": "c1",
+      "before": "p1",
+      "after": "ai",
+      "reason": "phase_transition"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 12,
+    "revision": 7,
+    "tick": 2,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "handoff",
+    "payload": {
+      "char_id": "c2",
+      "before": "p2",
+      "after": "ai",
+      "reason": "phase_transition"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 13,
+    "revision": 7,
+    "tick": 2,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "phase_change",
+    "payload": {
+      "before": "main",
+      "after": "branch",
+      "node_id": "node_1",
+      "choice_id": "choice_0002"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 14,
+    "revision": 7,
+    "tick": 2,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "observe",
+    "payload": {
+      "observation_id": "obs_0001",
+      "holder": "c1",
+      "fact_id": "fixture_fact",
+      "tick": 2,
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": null,
+        "certainty": "guess",
+        "intensity": 0,
+        "tone": "neutral",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "visible_slots": [
+        "actor",
+        "act",
+        "object",
+        "place",
+        "time"
+      ],
+      "initial": true,
+      "evidence_id": null,
+      "gaps": [
+        {
+          "slot": "intent",
+          "before": "fixture_authorized",
+          "after": null
+        },
+        {
+          "slot": "certainty",
+          "before": "seen",
+          "after": "guess"
+        },
+        {
+          "slot": "intensity",
+          "before": 0,
+          "after": 0
+        },
+        {
+          "slot": "tone",
+          "before": "neutral",
+          "after": "neutral"
+        }
+      ]
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 15,
+    "revision": 7,
+    "tick": 2,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c1",
+      "belief_id": "belief_0001",
+      "before": null,
+      "after": {
+        "belief_id": "belief_0001",
+        "holder": "c1",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": null,
+          "certainty": "guess",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "observed",
+        "source_msg": null,
+        "source_char": null,
+        "depth": 0,
+        "confidence": 0.6,
+        "trust_in_source": 1.0,
+        "status": "active",
+        "created_tick": 2,
+        "updated_tick": 2
+      },
+      "trigger": {
+        "kind": "observation",
+        "id": "obs_0001"
+      }
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 16,
+    "revision": 8,
+    "tick": 2,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0001",
+      "char_id": "c1",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 17,
+    "revision": 9,
+    "tick": 3,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0001",
+      "attempt": 1,
+      "actor": "c1",
+      "context_revision": 8,
+      "traits_used": {
+        "fixture_care": 0.8,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [
+        "belief_0001"
+      ],
+      "allowed_option_ids": [
+        "wait",
+        "share:belief_0001:c2",
+        "share:belief_0001:c3",
+        "share:belief_0001:c4",
+        "share:belief_0001:c5",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "share:belief_0001:c2",
+        "judgments": [
+          {
+            "about": "c5",
+            "stance": "neutral",
+            "score": 0.6,
+            "basis": [
+              "belief_0001"
+            ]
+          }
+        ],
+        "basis": [
+          "belief_0001"
+        ],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 share:belief_0001:c2。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0001",
+      "tick": 3,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 18,
+    "revision": 9,
+    "tick": 3,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "judgment",
+    "payload": {
+      "judgment_id": "judgment_0001",
+      "holder": "c1",
+      "about": "c5",
+      "stance": "neutral",
+      "score": 0.6,
+      "basis": [
+        "belief_0001"
+      ],
+      "decision_id": "decision_0001",
+      "tick": 3
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 19,
+    "revision": 9,
+    "tick": 3,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c2",
+      "belief_id": "belief_0002",
+      "before": null,
+      "after": {
+        "belief_id": "belief_0002",
+        "holder": "c2",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0001",
+        "source_char": "c1",
+        "depth": 1,
+        "confidence": 0.48,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 3,
+        "updated_tick": 3
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0001"
+      }
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 20,
+    "revision": 9,
+    "tick": 3,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "message",
+    "payload": {
+      "msg_id": "msg_0001",
+      "tick": 3,
+      "root_fact": "fixture_fact",
+      "parent_msg": null,
+      "source_belief": "belief_0001",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "heard",
+        "intensity": 0,
+        "tone": "neutral",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.32383276483316237,
+          "applied": false,
+          "slot": "place",
+          "before": "lab",
+          "after": "lab",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.3948234964231735,
+          "applied": true,
+          "slot": "certainty",
+          "before": "guess",
+          "after": "heard",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.04828642362681235,
+          "applied": true,
+          "slot": "intent",
+          "before": null,
+          "after": "fixture_suspected",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.5827880059033551,
+          "applied": false,
+          "slot": "intensity",
+          "before": 0,
+          "after": 0,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.9097040631431023,
+          "applied": false,
+          "slot": "tone",
+          "before": "neutral",
+          "after": "neutral",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=0；tone=\"neutral\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0001",
+      "to": "c2",
+      "from": "c1",
+      "diff": [
+        {
+          "slot": "certainty",
+          "before": "guess",
+          "after": "heard",
+          "op": "drop_hedge",
+          "p": 0.4
+        },
+        {
+          "slot": "intent",
+          "before": null,
+          "after": "fixture_suspected",
+          "op": "infer",
+          "p": 0.4
+        }
+      ],
+      "listener_belief": "belief_0002"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 21,
+    "revision": 9,
+    "tick": 3,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0001",
+      "actor": "c1",
+      "type": "share",
+      "target": "c2",
+      "place": "lab",
+      "source_belief": "belief_0001",
+      "because": [
+        "belief_0001"
+      ],
+      "decision_id": "decision_0001",
+      "decision_source": "rules",
+      "tick": 3,
+      "result": {
+        "msg_id": "msg_0001",
+        "listener_belief": "belief_0002"
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 22,
+    "revision": 10,
+    "tick": 3,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0002",
+      "char_id": "c2",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 23,
+    "revision": 11,
+    "tick": 4,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0002",
+      "attempt": 1,
+      "actor": "c2",
+      "context_revision": 10,
+      "traits_used": {
+        "fixture_care": 0.8,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [
+        "belief_0002"
+      ],
+      "allowed_option_ids": [
+        "wait",
+        "share:belief_0002:c1",
+        "share:belief_0002:c3",
+        "share:belief_0002:c4",
+        "share:belief_0002:c5",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "share:belief_0002:c3",
+        "judgments": [
+          {
+            "about": "c5",
+            "stance": "neutral",
+            "score": 0.48,
+            "basis": [
+              "belief_0002"
+            ]
+          }
+        ],
+        "basis": [
+          "belief_0002"
+        ],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 share:belief_0002:c3。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0002",
+      "tick": 4,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 24,
+    "revision": 11,
+    "tick": 4,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "judgment",
+    "payload": {
+      "judgment_id": "judgment_0002",
+      "holder": "c2",
+      "about": "c5",
+      "stance": "neutral",
+      "score": 0.48,
+      "basis": [
+        "belief_0002"
+      ],
+      "decision_id": "decision_0002",
+      "tick": 4
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 25,
+    "revision": 11,
+    "tick": 4,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c3",
+      "belief_id": "belief_0003",
+      "before": null,
+      "after": {
+        "belief_id": "belief_0003",
+        "holder": "c3",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0002",
+        "source_char": "c2",
+        "depth": 2,
+        "confidence": 0.384,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 4,
+        "updated_tick": 4
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0002"
+      }
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 26,
+    "revision": 11,
+    "tick": 4,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "message",
+    "payload": {
+      "msg_id": "msg_0002",
+      "tick": 4,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0001",
+      "source_belief": "belief_0002",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "heard",
+        "intensity": 1,
+        "tone": "neutral",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.21469818083566172,
+          "applied": false,
+          "slot": "place",
+          "before": "lab",
+          "after": "lab",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.4336456836623859,
+          "applied": false,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "heard",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.06985542357461894,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.09071301334386506,
+          "applied": true,
+          "slot": "intensity",
+          "before": 0,
+          "after": 1,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.42451918914251396,
+          "applied": false,
+          "slot": "tone",
+          "before": "neutral",
+          "after": "neutral",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"neutral\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0002",
+      "to": "c3",
+      "from": "c2",
+      "diff": [
+        {
+          "slot": "intensity",
+          "before": 0,
+          "after": 1,
+          "op": "exaggerate",
+          "p": 0.2
+        }
+      ],
+      "listener_belief": "belief_0003"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 27,
+    "revision": 11,
+    "tick": 4,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0002",
+      "actor": "c2",
+      "type": "share",
+      "target": "c3",
+      "place": "lab",
+      "source_belief": "belief_0002",
+      "because": [
+        "belief_0002"
+      ],
+      "decision_id": "decision_0002",
+      "decision_source": "rules",
+      "tick": 4,
+      "result": {
+        "msg_id": "msg_0002",
+        "listener_belief": "belief_0003"
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 28,
+    "revision": 12,
+    "tick": 4,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0003",
+      "char_id": "c3",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 29,
+    "revision": 13,
+    "tick": 5,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0003",
+      "attempt": 1,
+      "actor": "c3",
+      "context_revision": 12,
+      "traits_used": {
+        "fixture_care": 0.4,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [
+        "belief_0003"
+      ],
+      "allowed_option_ids": [
+        "wait",
+        "share:belief_0003:c1",
+        "share:belief_0003:c2",
+        "share:belief_0003:c4",
+        "share:belief_0003:c5",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "share:belief_0003:c1",
+        "judgments": [
+          {
+            "about": "c5",
+            "stance": "neutral",
+            "score": 0.384,
+            "basis": [
+              "belief_0003"
+            ]
+          }
+        ],
+        "basis": [
+          "belief_0003"
+        ],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 share:belief_0003:c1。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0003",
+      "tick": 5,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 30,
+    "revision": 13,
+    "tick": 5,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "judgment",
+    "payload": {
+      "judgment_id": "judgment_0003",
+      "holder": "c3",
+      "about": "c5",
+      "stance": "neutral",
+      "score": 0.384,
+      "basis": [
+        "belief_0003"
+      ],
+      "decision_id": "decision_0003",
+      "tick": 5
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 31,
+    "revision": 13,
+    "tick": 5,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c1",
+      "belief_id": "belief_0001",
+      "before": {
+        "belief_id": "belief_0001",
+        "holder": "c1",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": null,
+          "certainty": "guess",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "observed",
+        "source_msg": null,
+        "source_char": null,
+        "depth": 0,
+        "confidence": 0.6,
+        "trust_in_source": 1.0,
+        "status": "active",
+        "created_tick": 2,
+        "updated_tick": 2
+      },
+      "after": {
+        "belief_id": "belief_0001",
+        "holder": "c1",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": null,
+          "certainty": "guess",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "observed",
+        "source_msg": null,
+        "source_char": null,
+        "depth": 0,
+        "confidence": 0.6,
+        "trust_in_source": 1.0,
+        "status": "superseded",
+        "created_tick": 2,
+        "updated_tick": 5
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0003"
+      }
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 32,
+    "revision": 13,
+    "tick": 5,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c1",
+      "belief_id": "belief_0004",
+      "before": null,
+      "after": {
+        "belief_id": "belief_0004",
+        "holder": "c1",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0003",
+        "source_char": "c3",
+        "depth": 3,
+        "confidence": 0.30720000000000003,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 5,
+        "updated_tick": 5
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0003"
+      }
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 33,
+    "revision": 13,
+    "tick": 5,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "correction",
+    "payload": {
+      "corr_id": "corr_0001",
+      "holder": "c1",
+      "belief_id": "belief_0001",
+      "before": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": null,
+          "certainty": "guess",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.6
+      },
+      "after": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.30720000000000003
+      },
+      "evidence": {
+        "kind": "msg",
+        "id": "msg_0003"
+      },
+      "tick": 5
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 34,
+    "revision": 13,
+    "tick": 5,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "message",
+    "payload": {
+      "msg_id": "msg_0003",
+      "tick": 5,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0002",
+      "source_belief": "belief_0003",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "heard",
+        "intensity": 1,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.8268521246720381,
+          "applied": false,
+          "slot": "place",
+          "before": "lab",
+          "after": "lab",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.9474497007074875,
+          "applied": false,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "heard",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.6306259157317371,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.5829969044604073,
+          "applied": false,
+          "slot": "intensity",
+          "before": 1,
+          "after": 1,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.061862048336140396,
+          "applied": true,
+          "slot": "tone",
+          "before": "neutral",
+          "after": "negative",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0003",
+      "to": "c1",
+      "from": "c3",
+      "diff": [
+        {
+          "slot": "tone",
+          "before": "neutral",
+          "after": "negative",
+          "op": "taint",
+          "p": 0.3
+        }
+      ],
+      "listener_belief": "belief_0004"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 35,
+    "revision": 13,
+    "tick": 5,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0003",
+      "actor": "c3",
+      "type": "share",
+      "target": "c1",
+      "place": "lab",
+      "source_belief": "belief_0003",
+      "because": [
+        "belief_0003"
+      ],
+      "decision_id": "decision_0003",
+      "decision_source": "rules",
+      "tick": 5,
+      "result": {
+        "msg_id": "msg_0003",
+        "listener_belief": "belief_0004"
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 36,
+    "revision": 14,
+    "tick": 5,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0004",
+      "char_id": "c4",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 37,
+    "revision": 15,
+    "tick": 6,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0004",
+      "attempt": 1,
+      "actor": "c4",
+      "context_revision": 14,
+      "traits_used": {
+        "fixture_care": 0.4,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [],
+      "allowed_option_ids": [
+        "wait",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "wait",
+        "judgments": [],
+        "basis": [],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 wait。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0004",
+      "tick": 6,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 38,
+    "revision": 15,
+    "tick": 6,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0004",
+      "actor": "c4",
+      "type": "wait",
+      "target": null,
+      "place": null,
+      "source_belief": null,
+      "because": [],
+      "decision_id": "decision_0004",
+      "decision_source": "rules",
+      "tick": 6,
+      "result": {
+        "waited": true
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 39,
+    "revision": 16,
+    "tick": 6,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0005",
+      "char_id": "c5",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 40,
+    "revision": 17,
+    "tick": 7,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0005",
+      "attempt": 1,
+      "actor": "c5",
+      "context_revision": 16,
+      "traits_used": {
+        "fixture_care": 0.4,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [],
+      "allowed_option_ids": [
+        "wait",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "wait",
+        "judgments": [],
+        "basis": [],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 wait。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0005",
+      "tick": 7,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 41,
+    "revision": 17,
+    "tick": 7,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0005",
+      "actor": "c5",
+      "type": "wait",
+      "target": null,
+      "place": null,
+      "source_belief": null,
+      "because": [],
+      "decision_id": "decision_0005",
+      "decision_source": "rules",
+      "tick": 7,
+      "result": {
+        "waited": true
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 42,
+    "revision": 18,
+    "tick": 7,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0006",
+      "char_id": "c1",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 43,
+    "revision": 19,
+    "tick": 8,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0006",
+      "attempt": 1,
+      "actor": "c1",
+      "context_revision": 18,
+      "traits_used": {
+        "fixture_care": 0.8,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [
+        "belief_0004"
+      ],
+      "allowed_option_ids": [
+        "wait",
+        "share:belief_0004:c2",
+        "share:belief_0004:c3",
+        "share:belief_0004:c4",
+        "share:belief_0004:c5",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "share:belief_0004:c2",
+        "judgments": [
+          {
+            "about": "c5",
+            "stance": "suspect",
+            "score": 0.30720000000000003,
+            "basis": [
+              "belief_0004"
+            ]
+          }
+        ],
+        "basis": [
+          "belief_0004"
+        ],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 share:belief_0004:c2。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0006",
+      "tick": 8,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 44,
+    "revision": 19,
+    "tick": 8,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "judgment",
+    "payload": {
+      "judgment_id": "judgment_0004",
+      "holder": "c1",
+      "about": "c5",
+      "stance": "suspect",
+      "score": 0.30720000000000003,
+      "basis": [
+        "belief_0004"
+      ],
+      "decision_id": "decision_0006",
+      "tick": 8
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 45,
+    "revision": 19,
+    "tick": 8,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c2",
+      "belief_id": "belief_0002",
+      "before": {
+        "belief_id": "belief_0002",
+        "holder": "c2",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0001",
+        "source_char": "c1",
+        "depth": 1,
+        "confidence": 0.48,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 3,
+        "updated_tick": 3
+      },
+      "after": {
+        "belief_id": "belief_0002",
+        "holder": "c2",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0001",
+        "source_char": "c1",
+        "depth": 1,
+        "confidence": 0.48,
+        "trust_in_source": 0.8,
+        "status": "superseded",
+        "created_tick": 3,
+        "updated_tick": 8
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0004"
+      }
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 46,
+    "revision": 19,
+    "tick": 8,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c2",
+      "belief_id": "belief_0005",
+      "before": null,
+      "after": {
+        "belief_id": "belief_0005",
+        "holder": "c2",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0004",
+        "source_char": "c1",
+        "depth": 4,
+        "confidence": 0.24576000000000003,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 8,
+        "updated_tick": 8
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0004"
+      }
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 47,
+    "revision": 19,
+    "tick": 8,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "correction",
+    "payload": {
+      "corr_id": "corr_0002",
+      "holder": "c2",
+      "belief_id": "belief_0002",
+      "before": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.48
+      },
+      "after": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.24576000000000003
+      },
+      "evidence": {
+        "kind": "msg",
+        "id": "msg_0004"
+      },
+      "tick": 8
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 48,
+    "revision": 19,
+    "tick": 8,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "message",
+    "payload": {
+      "msg_id": "msg_0004",
+      "tick": 8,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0003",
+      "source_belief": "belief_0004",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "heard",
+        "intensity": 1,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.5855414226403868,
+          "applied": false,
+          "slot": "place",
+          "before": "lab",
+          "after": "lab",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.9762551055929201,
+          "applied": false,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "heard",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.04658268061775628,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.8584684590486795,
+          "applied": false,
+          "slot": "intensity",
+          "before": 1,
+          "after": 1,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.28960928633167626,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0006",
+      "to": "c2",
+      "from": "c1",
+      "diff": [],
+      "listener_belief": "belief_0005"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 49,
+    "revision": 19,
+    "tick": 8,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0006",
+      "actor": "c1",
+      "type": "share",
+      "target": "c2",
+      "place": "lab",
+      "source_belief": "belief_0004",
+      "because": [
+        "belief_0004"
+      ],
+      "decision_id": "decision_0006",
+      "decision_source": "rules",
+      "tick": 8,
+      "result": {
+        "msg_id": "msg_0004",
+        "listener_belief": "belief_0005"
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 50,
+    "revision": 20,
+    "tick": 8,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0007",
+      "char_id": "c2",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 51,
+    "revision": 21,
+    "tick": 9,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0007",
+      "attempt": 1,
+      "actor": "c2",
+      "context_revision": 20,
+      "traits_used": {
+        "fixture_care": 0.8,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [
+        "belief_0005"
+      ],
+      "allowed_option_ids": [
+        "wait",
+        "share:belief_0005:c1",
+        "share:belief_0005:c3",
+        "share:belief_0005:c4",
+        "share:belief_0005:c5",
+        "verify:fixture_receipt",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "verify:fixture_receipt",
+        "judgments": [],
+        "basis": [],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 verify:fixture_receipt。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0007",
+      "tick": 9,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 52,
+    "revision": 21,
+    "tick": 9,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "observe",
+    "payload": {
+      "observation_id": "obs_0002",
+      "holder": "c2",
+      "fact_id": "fixture_fact",
+      "tick": 9,
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_authorized",
+        "certainty": "seen",
+        "intensity": 0,
+        "tone": "neutral",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "visible_slots": [
+        "actor",
+        "act",
+        "object",
+        "place",
+        "time",
+        "intent",
+        "certainty",
+        "intensity",
+        "tone"
+      ],
+      "initial": false,
+      "evidence_id": "fixture_receipt",
+      "gaps": []
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 53,
+    "revision": 21,
+    "tick": 9,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c2",
+      "belief_id": "belief_0005",
+      "before": {
+        "belief_id": "belief_0005",
+        "holder": "c2",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0004",
+        "source_char": "c1",
+        "depth": 4,
+        "confidence": 0.24576000000000003,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 8,
+        "updated_tick": 8
+      },
+      "after": {
+        "belief_id": "belief_0005",
+        "holder": "c2",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0004",
+        "source_char": "c1",
+        "depth": 4,
+        "confidence": 0.24576000000000003,
+        "trust_in_source": 0.8,
+        "status": "superseded",
+        "created_tick": 8,
+        "updated_tick": 9
+      },
+      "trigger": {
+        "kind": "observation",
+        "id": "obs_0002"
+      }
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 54,
+    "revision": 21,
+    "tick": 9,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c2",
+      "belief_id": "belief_0006",
+      "before": null,
+      "after": {
+        "belief_id": "belief_0006",
+        "holder": "c2",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "observed",
+        "source_msg": null,
+        "source_char": null,
+        "depth": 0,
+        "confidence": 0.95,
+        "trust_in_source": 1.0,
+        "status": "active",
+        "created_tick": 9,
+        "updated_tick": 9
+      },
+      "trigger": {
+        "kind": "observation",
+        "id": "obs_0002"
+      }
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 55,
+    "revision": 21,
+    "tick": 9,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "correction",
+    "payload": {
+      "corr_id": "corr_0003",
+      "holder": "c2",
+      "belief_id": "belief_0005",
+      "before": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.24576000000000003
+      },
+      "after": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.95
+      },
+      "evidence": {
+        "kind": "observation",
+        "id": "obs_0002"
+      },
+      "tick": 9
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 56,
+    "revision": 21,
+    "tick": 9,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0007",
+      "actor": "c2",
+      "type": "verify",
+      "target": "fixture_receipt",
+      "place": "lab",
+      "source_belief": null,
+      "because": [],
+      "decision_id": "decision_0007",
+      "decision_source": "rules",
+      "tick": 9,
+      "result": {
+        "evidence_id": "fixture_receipt",
+        "belief_id": "belief_0006"
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 57,
+    "revision": 22,
+    "tick": 9,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0008",
+      "char_id": "c3",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 58,
+    "revision": 23,
+    "tick": 10,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0008",
+      "attempt": 1,
+      "actor": "c3",
+      "context_revision": 22,
+      "traits_used": {
+        "fixture_care": 0.4,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [
+        "belief_0003"
+      ],
+      "allowed_option_ids": [
+        "wait",
+        "share:belief_0003:c2",
+        "share:belief_0003:c4",
+        "share:belief_0003:c5",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "share:belief_0003:c4",
+        "judgments": [
+          {
+            "about": "c5",
+            "stance": "neutral",
+            "score": 0.384,
+            "basis": [
+              "belief_0003"
+            ]
+          }
+        ],
+        "basis": [
+          "belief_0003"
+        ],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 share:belief_0003:c4。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0008",
+      "tick": 10,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 59,
+    "revision": 23,
+    "tick": 10,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "judgment",
+    "payload": {
+      "judgment_id": "judgment_0005",
+      "holder": "c3",
+      "about": "c5",
+      "stance": "neutral",
+      "score": 0.384,
+      "basis": [
+        "belief_0003"
+      ],
+      "decision_id": "decision_0008",
+      "tick": 10
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 60,
+    "revision": 23,
+    "tick": 10,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c4",
+      "belief_id": "belief_0007",
+      "before": null,
+      "after": {
+        "belief_id": "belief_0007",
+        "holder": "c4",
+        "claim": {
+          "place": null,
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0005",
+        "source_char": "c3",
+        "depth": 3,
+        "confidence": 0.30720000000000003,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 10,
+        "updated_tick": 10
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0005"
+      }
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 61,
+    "revision": 23,
+    "tick": 10,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "message",
+    "payload": {
+      "msg_id": "msg_0005",
+      "tick": 10,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0002",
+      "source_belief": "belief_0003",
+      "claim": {
+        "place": null,
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "heard",
+        "intensity": 1,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.14425508335743753,
+          "applied": true,
+          "slot": "place",
+          "before": "lab",
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.5709136896467344,
+          "applied": false,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "heard",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.5602572770128127,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.6820026947612046,
+          "applied": false,
+          "slot": "intensity",
+          "before": 1,
+          "after": 1,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.10305571244359135,
+          "applied": true,
+          "slot": "tone",
+          "before": "neutral",
+          "after": "negative",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=null；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0008",
+      "to": "c4",
+      "from": "c3",
+      "diff": [
+        {
+          "slot": "place",
+          "before": "lab",
+          "after": null,
+          "op": "omit",
+          "p": 0.15
+        },
+        {
+          "slot": "tone",
+          "before": "neutral",
+          "after": "negative",
+          "op": "taint",
+          "p": 0.3
+        }
+      ],
+      "listener_belief": "belief_0007"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 62,
+    "revision": 23,
+    "tick": 10,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0008",
+      "actor": "c3",
+      "type": "share",
+      "target": "c4",
+      "place": "lab",
+      "source_belief": "belief_0003",
+      "because": [
+        "belief_0003"
+      ],
+      "decision_id": "decision_0008",
+      "decision_source": "rules",
+      "tick": 10,
+      "result": {
+        "msg_id": "msg_0005",
+        "listener_belief": "belief_0007"
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 63,
+    "revision": 24,
+    "tick": 10,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0009",
+      "char_id": "c4",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 64,
+    "revision": 25,
+    "tick": 11,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0009",
+      "attempt": 1,
+      "actor": "c4",
+      "context_revision": 24,
+      "traits_used": {
+        "fixture_care": 0.4,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [
+        "belief_0007"
+      ],
+      "allowed_option_ids": [
+        "wait",
+        "share:belief_0007:c1",
+        "share:belief_0007:c2",
+        "share:belief_0007:c3",
+        "share:belief_0007:c5",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "share:belief_0007:c1",
+        "judgments": [
+          {
+            "about": "c5",
+            "stance": "suspect",
+            "score": 0.30720000000000003,
+            "basis": [
+              "belief_0007"
+            ]
+          }
+        ],
+        "basis": [
+          "belief_0007"
+        ],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 share:belief_0007:c1。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0009",
+      "tick": 11,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 65,
+    "revision": 25,
+    "tick": 11,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "judgment",
+    "payload": {
+      "judgment_id": "judgment_0006",
+      "holder": "c4",
+      "about": "c5",
+      "stance": "suspect",
+      "score": 0.30720000000000003,
+      "basis": [
+        "belief_0007"
+      ],
+      "decision_id": "decision_0009",
+      "tick": 11
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 66,
+    "revision": 25,
+    "tick": 11,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c1",
+      "belief_id": "belief_0004",
+      "before": {
+        "belief_id": "belief_0004",
+        "holder": "c1",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0003",
+        "source_char": "c3",
+        "depth": 3,
+        "confidence": 0.30720000000000003,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 5,
+        "updated_tick": 5
+      },
+      "after": {
+        "belief_id": "belief_0004",
+        "holder": "c1",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0003",
+        "source_char": "c3",
+        "depth": 3,
+        "confidence": 0.30720000000000003,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 5,
+        "updated_tick": 5
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0006"
+      },
+      "reason": "conflict_retained"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 67,
+    "revision": 25,
+    "tick": 11,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "message",
+    "payload": {
+      "msg_id": "msg_0006",
+      "tick": 11,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0005",
+      "source_belief": "belief_0007",
+      "claim": {
+        "place": null,
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "seen",
+        "intensity": 2,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.5712043914117922,
+          "applied": false,
+          "slot": "time",
+          "before": 0,
+          "after": 0,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.3723975427257312,
+          "applied": true,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "seen",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.5477444657095578,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.06278897497332314,
+          "applied": true,
+          "slot": "intensity",
+          "before": 1,
+          "after": 2,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.05960116996623266,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=null；time=0；intent=\"fixture_suspected\"；certainty=\"seen\"；intensity=2；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0009",
+      "to": "c1",
+      "from": "c4",
+      "diff": [
+        {
+          "slot": "certainty",
+          "before": "heard",
+          "after": "seen",
+          "op": "drop_hedge",
+          "p": 0.4
+        },
+        {
+          "slot": "intensity",
+          "before": 1,
+          "after": 2,
+          "op": "exaggerate",
+          "p": 0.2
+        }
+      ],
+      "listener_belief": "belief_0004"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 68,
+    "revision": 25,
+    "tick": 11,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0009",
+      "actor": "c4",
+      "type": "share",
+      "target": "c1",
+      "place": "lab",
+      "source_belief": "belief_0007",
+      "because": [
+        "belief_0007"
+      ],
+      "decision_id": "decision_0009",
+      "decision_source": "rules",
+      "tick": 11,
+      "result": {
+        "msg_id": "msg_0006",
+        "listener_belief": "belief_0004"
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 69,
+    "revision": 26,
+    "tick": 11,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0010",
+      "char_id": "c5",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 70,
+    "revision": 27,
+    "tick": 12,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0010",
+      "attempt": 1,
+      "actor": "c5",
+      "context_revision": 26,
+      "traits_used": {
+        "fixture_care": 0.4,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [],
+      "allowed_option_ids": [
+        "wait",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "wait",
+        "judgments": [],
+        "basis": [],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 wait。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0010",
+      "tick": 12,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 71,
+    "revision": 27,
+    "tick": 12,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0010",
+      "actor": "c5",
+      "type": "wait",
+      "target": null,
+      "place": null,
+      "source_belief": null,
+      "because": [],
+      "decision_id": "decision_0010",
+      "decision_source": "rules",
+      "tick": 12,
+      "result": {
+        "waited": true
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 72,
+    "revision": 28,
+    "tick": 12,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0011",
+      "char_id": "c1",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 73,
+    "revision": 29,
+    "tick": 13,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0011",
+      "attempt": 1,
+      "actor": "c1",
+      "context_revision": 28,
+      "traits_used": {
+        "fixture_care": 0.8,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [
+        "belief_0004"
+      ],
+      "allowed_option_ids": [
+        "wait",
+        "share:belief_0004:c3",
+        "share:belief_0004:c4",
+        "share:belief_0004:c5",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "share:belief_0004:c4",
+        "judgments": [
+          {
+            "about": "c5",
+            "stance": "suspect",
+            "score": 0.30720000000000003,
+            "basis": [
+              "belief_0004"
+            ]
+          }
+        ],
+        "basis": [
+          "belief_0004"
+        ],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 share:belief_0004:c4。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0011",
+      "tick": 13,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 74,
+    "revision": 29,
+    "tick": 13,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "judgment",
+    "payload": {
+      "judgment_id": "judgment_0007",
+      "holder": "c1",
+      "about": "c5",
+      "stance": "suspect",
+      "score": 0.30720000000000003,
+      "basis": [
+        "belief_0004"
+      ],
+      "decision_id": "decision_0011",
+      "tick": 13
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 75,
+    "revision": 29,
+    "tick": 13,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c4",
+      "belief_id": "belief_0007",
+      "before": {
+        "belief_id": "belief_0007",
+        "holder": "c4",
+        "claim": {
+          "place": null,
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0005",
+        "source_char": "c3",
+        "depth": 3,
+        "confidence": 0.30720000000000003,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 10,
+        "updated_tick": 10
+      },
+      "after": {
+        "belief_id": "belief_0007",
+        "holder": "c4",
+        "claim": {
+          "place": null,
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0005",
+        "source_char": "c3",
+        "depth": 3,
+        "confidence": 0.30720000000000003,
+        "trust_in_source": 0.8,
+        "status": "superseded",
+        "created_tick": 10,
+        "updated_tick": 13
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0007"
+      }
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 76,
+    "revision": 29,
+    "tick": 13,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c4",
+      "belief_id": "belief_0009",
+      "before": null,
+      "after": {
+        "belief_id": "belief_0009",
+        "holder": "c4",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0007",
+        "source_char": "c1",
+        "depth": 4,
+        "confidence": 0.30720000000000003,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 13,
+        "updated_tick": 13
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0007"
+      }
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 77,
+    "revision": 29,
+    "tick": 13,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "correction",
+    "payload": {
+      "corr_id": "corr_0004",
+      "holder": "c4",
+      "belief_id": "belief_0007",
+      "before": {
+        "claim": {
+          "place": null,
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.30720000000000003
+      },
+      "after": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.30720000000000003
+      },
+      "evidence": {
+        "kind": "msg",
+        "id": "msg_0007"
+      },
+      "tick": 13
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 78,
+    "revision": 29,
+    "tick": 13,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "message",
+    "payload": {
+      "msg_id": "msg_0007",
+      "tick": 13,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0003",
+      "source_belief": "belief_0004",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "heard",
+        "intensity": 1,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.20595871281932654,
+          "applied": false,
+          "slot": "intent",
+          "before": "fixture_suspected",
+          "after": "fixture_suspected",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.5317202465801857,
+          "applied": false,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "heard",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.777228774980807,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.465601865839674,
+          "applied": false,
+          "slot": "intensity",
+          "before": 1,
+          "after": 1,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.9234413836388615,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0011",
+      "to": "c4",
+      "from": "c1",
+      "diff": [],
+      "listener_belief": "belief_0009"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 79,
+    "revision": 29,
+    "tick": 13,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0011",
+      "actor": "c1",
+      "type": "share",
+      "target": "c4",
+      "place": "lab",
+      "source_belief": "belief_0004",
+      "because": [
+        "belief_0004"
+      ],
+      "decision_id": "decision_0011",
+      "decision_source": "rules",
+      "tick": 13,
+      "result": {
+        "msg_id": "msg_0007",
+        "listener_belief": "belief_0009"
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 80,
+    "revision": 30,
+    "tick": 13,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0012",
+      "char_id": "c2",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 81,
+    "revision": 31,
+    "tick": 14,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0012",
+      "attempt": 1,
+      "actor": "c2",
+      "context_revision": 30,
+      "traits_used": {
+        "fixture_care": 0.8,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [
+        "belief_0006"
+      ],
+      "allowed_option_ids": [
+        "wait",
+        "share:belief_0006:c1",
+        "share:belief_0006:c3",
+        "share:belief_0006:c4",
+        "share:belief_0006:c5",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "share:belief_0006:c1",
+        "judgments": [
+          {
+            "about": "c5",
+            "stance": "neutral",
+            "score": 0.95,
+            "basis": [
+              "belief_0006"
+            ]
+          }
+        ],
+        "basis": [
+          "belief_0006"
+        ],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 share:belief_0006:c1。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0012",
+      "tick": 14,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 82,
+    "revision": 31,
+    "tick": 14,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "judgment",
+    "payload": {
+      "judgment_id": "judgment_0008",
+      "holder": "c2",
+      "about": "c5",
+      "stance": "neutral",
+      "score": 0.95,
+      "basis": [
+        "belief_0006"
+      ],
+      "decision_id": "decision_0012",
+      "tick": 14
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 83,
+    "revision": 31,
+    "tick": 14,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c1",
+      "belief_id": "belief_0004",
+      "before": {
+        "belief_id": "belief_0004",
+        "holder": "c1",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0003",
+        "source_char": "c3",
+        "depth": 3,
+        "confidence": 0.30720000000000003,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 5,
+        "updated_tick": 5
+      },
+      "after": {
+        "belief_id": "belief_0004",
+        "holder": "c1",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0003",
+        "source_char": "c3",
+        "depth": 3,
+        "confidence": 0.30720000000000003,
+        "trust_in_source": 0.8,
+        "status": "superseded",
+        "created_tick": 5,
+        "updated_tick": 14
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0008"
+      }
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 84,
+    "revision": 31,
+    "tick": 14,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c1",
+      "belief_id": "belief_0010",
+      "before": null,
+      "after": {
+        "belief_id": "belief_0010",
+        "holder": "c1",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0008",
+        "source_char": "c2",
+        "depth": 1,
+        "confidence": 0.76,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 14,
+        "updated_tick": 14
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0008"
+      }
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 85,
+    "revision": 31,
+    "tick": 14,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "correction",
+    "payload": {
+      "corr_id": "corr_0005",
+      "holder": "c1",
+      "belief_id": "belief_0004",
+      "before": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.30720000000000003
+      },
+      "after": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.76
+      },
+      "evidence": {
+        "kind": "msg",
+        "id": "msg_0008"
+      },
+      "tick": 14
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 86,
+    "revision": 31,
+    "tick": 14,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "message",
+    "payload": {
+      "msg_id": "msg_0008",
+      "tick": 14,
+      "root_fact": "fixture_fact",
+      "parent_msg": null,
+      "source_belief": "belief_0006",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_authorized",
+        "certainty": "seen",
+        "intensity": 0,
+        "tone": "neutral",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.36158235594456634,
+          "applied": false,
+          "slot": "place",
+          "before": "lab",
+          "after": "lab",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.7943794815224912,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.6989944337295713,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.24409651072215288,
+          "applied": false,
+          "slot": "intensity",
+          "before": 0,
+          "after": 0,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.574423710258671,
+          "applied": false,
+          "slot": "tone",
+          "before": "neutral",
+          "after": "neutral",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_authorized\"；certainty=\"seen\"；intensity=0；tone=\"neutral\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0012",
+      "to": "c1",
+      "from": "c2",
+      "diff": [],
+      "listener_belief": "belief_0010"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 87,
+    "revision": 31,
+    "tick": 14,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0012",
+      "actor": "c2",
+      "type": "share",
+      "target": "c1",
+      "place": "lab",
+      "source_belief": "belief_0006",
+      "because": [
+        "belief_0006"
+      ],
+      "decision_id": "decision_0012",
+      "decision_source": "rules",
+      "tick": 14,
+      "result": {
+        "msg_id": "msg_0008",
+        "listener_belief": "belief_0010"
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 88,
+    "revision": 32,
+    "tick": 14,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0013",
+      "char_id": "c3",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 89,
+    "revision": 33,
+    "tick": 15,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0013",
+      "attempt": 1,
+      "actor": "c3",
+      "context_revision": 32,
+      "traits_used": {
+        "fixture_care": 0.4,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [
+        "belief_0003"
+      ],
+      "allowed_option_ids": [
+        "wait",
+        "share:belief_0003:c2",
+        "share:belief_0003:c5",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "share:belief_0003:c5",
+        "judgments": [
+          {
+            "about": "c5",
+            "stance": "neutral",
+            "score": 0.384,
+            "basis": [
+              "belief_0003"
+            ]
+          }
+        ],
+        "basis": [
+          "belief_0003"
+        ],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 share:belief_0003:c5。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0013",
+      "tick": 15,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 90,
+    "revision": 33,
+    "tick": 15,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "judgment",
+    "payload": {
+      "judgment_id": "judgment_0009",
+      "holder": "c3",
+      "about": "c5",
+      "stance": "neutral",
+      "score": 0.384,
+      "basis": [
+        "belief_0003"
+      ],
+      "decision_id": "decision_0013",
+      "tick": 15
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 91,
+    "revision": 33,
+    "tick": 15,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c5",
+      "belief_id": "belief_0011",
+      "before": null,
+      "after": {
+        "belief_id": "belief_0011",
+        "holder": "c5",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0009",
+        "source_char": "c3",
+        "depth": 3,
+        "confidence": 0.30720000000000003,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 15,
+        "updated_tick": 15
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0009"
+      }
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 92,
+    "revision": 33,
+    "tick": 15,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "message",
+    "payload": {
+      "msg_id": "msg_0009",
+      "tick": 15,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0002",
+      "source_belief": "belief_0003",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "heard",
+        "intensity": 1,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.5251965038114514,
+          "applied": false,
+          "slot": "time",
+          "before": 0,
+          "after": 0,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.7294452894392176,
+          "applied": false,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "heard",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.2879377648901865,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.9801748474925821,
+          "applied": false,
+          "slot": "intensity",
+          "before": 1,
+          "after": 1,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.11806577825496212,
+          "applied": true,
+          "slot": "tone",
+          "before": "neutral",
+          "after": "negative",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0013",
+      "to": "c5",
+      "from": "c3",
+      "diff": [
+        {
+          "slot": "tone",
+          "before": "neutral",
+          "after": "negative",
+          "op": "taint",
+          "p": 0.3
+        }
+      ],
+      "listener_belief": "belief_0011"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 93,
+    "revision": 33,
+    "tick": 15,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0013",
+      "actor": "c3",
+      "type": "share",
+      "target": "c5",
+      "place": "lab",
+      "source_belief": "belief_0003",
+      "because": [
+        "belief_0003"
+      ],
+      "decision_id": "decision_0013",
+      "decision_source": "rules",
+      "tick": 15,
+      "result": {
+        "msg_id": "msg_0009",
+        "listener_belief": "belief_0011"
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 94,
+    "revision": 34,
+    "tick": 15,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0014",
+      "char_id": "c4",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 95,
+    "revision": 35,
+    "tick": 16,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0014",
+      "attempt": 1,
+      "actor": "c4",
+      "context_revision": 34,
+      "traits_used": {
+        "fixture_care": 0.4,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [
+        "belief_0009"
+      ],
+      "allowed_option_ids": [
+        "wait",
+        "share:belief_0009:c1",
+        "share:belief_0009:c2",
+        "share:belief_0009:c3",
+        "share:belief_0009:c5",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "share:belief_0009:c2",
+        "judgments": [
+          {
+            "about": "c5",
+            "stance": "suspect",
+            "score": 0.30720000000000003,
+            "basis": [
+              "belief_0009"
+            ]
+          }
+        ],
+        "basis": [
+          "belief_0009"
+        ],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 share:belief_0009:c2。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0014",
+      "tick": 16,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 96,
+    "revision": 35,
+    "tick": 16,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "judgment",
+    "payload": {
+      "judgment_id": "judgment_0010",
+      "holder": "c4",
+      "about": "c5",
+      "stance": "suspect",
+      "score": 0.30720000000000003,
+      "basis": [
+        "belief_0009"
+      ],
+      "decision_id": "decision_0014",
+      "tick": 16
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 97,
+    "revision": 35,
+    "tick": 16,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c2",
+      "belief_id": "belief_0006",
+      "before": {
+        "belief_id": "belief_0006",
+        "holder": "c2",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "observed",
+        "source_msg": null,
+        "source_char": null,
+        "depth": 0,
+        "confidence": 0.95,
+        "trust_in_source": 1.0,
+        "status": "active",
+        "created_tick": 9,
+        "updated_tick": 9
+      },
+      "after": {
+        "belief_id": "belief_0006",
+        "holder": "c2",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "observed",
+        "source_msg": null,
+        "source_char": null,
+        "depth": 0,
+        "confidence": 0.95,
+        "trust_in_source": 1.0,
+        "status": "active",
+        "created_tick": 9,
+        "updated_tick": 9
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0010"
+      },
+      "reason": "conflict_retained"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 98,
+    "revision": 35,
+    "tick": 16,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "message",
+    "payload": {
+      "msg_id": "msg_0010",
+      "tick": 16,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0007",
+      "source_belief": "belief_0009",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "seen",
+        "intensity": 2,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.4181228217852272,
+          "applied": false,
+          "slot": "time",
+          "before": 0,
+          "after": 0,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.15198453466050477,
+          "applied": true,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "seen",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.4889631004758056,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.03920725704743766,
+          "applied": true,
+          "slot": "intensity",
+          "before": 1,
+          "after": 2,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.6682158565343952,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"seen\"；intensity=2；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0014",
+      "to": "c2",
+      "from": "c4",
+      "diff": [
+        {
+          "slot": "certainty",
+          "before": "heard",
+          "after": "seen",
+          "op": "drop_hedge",
+          "p": 0.4
+        },
+        {
+          "slot": "intensity",
+          "before": 1,
+          "after": 2,
+          "op": "exaggerate",
+          "p": 0.2
+        }
+      ],
+      "listener_belief": "belief_0006"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 99,
+    "revision": 35,
+    "tick": 16,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0014",
+      "actor": "c4",
+      "type": "share",
+      "target": "c2",
+      "place": "lab",
+      "source_belief": "belief_0009",
+      "because": [
+        "belief_0009"
+      ],
+      "decision_id": "decision_0014",
+      "decision_source": "rules",
+      "tick": 16,
+      "result": {
+        "msg_id": "msg_0010",
+        "listener_belief": "belief_0006"
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 100,
+    "revision": 36,
+    "tick": 16,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0015",
+      "char_id": "c5",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 101,
+    "revision": 37,
+    "tick": 17,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0015",
+      "attempt": 1,
+      "actor": "c5",
+      "context_revision": 36,
+      "traits_used": {
+        "fixture_care": 0.4,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [
+        "belief_0011"
+      ],
+      "allowed_option_ids": [
+        "wait",
+        "share:belief_0011:c1",
+        "share:belief_0011:c2",
+        "share:belief_0011:c3",
+        "share:belief_0011:c4",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "share:belief_0011:c1",
+        "judgments": [
+          {
+            "about": "c5",
+            "stance": "suspect",
+            "score": 0.30720000000000003,
+            "basis": [
+              "belief_0011"
+            ]
+          }
+        ],
+        "basis": [
+          "belief_0011"
+        ],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 share:belief_0011:c1。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0015",
+      "tick": 17,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 102,
+    "revision": 37,
+    "tick": 17,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "judgment",
+    "payload": {
+      "judgment_id": "judgment_0011",
+      "holder": "c5",
+      "about": "c5",
+      "stance": "suspect",
+      "score": 0.30720000000000003,
+      "basis": [
+        "belief_0011"
+      ],
+      "decision_id": "decision_0015",
+      "tick": 17
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 103,
+    "revision": 37,
+    "tick": 17,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c1",
+      "belief_id": "belief_0010",
+      "before": {
+        "belief_id": "belief_0010",
+        "holder": "c1",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0008",
+        "source_char": "c2",
+        "depth": 1,
+        "confidence": 0.76,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 14,
+        "updated_tick": 14
+      },
+      "after": {
+        "belief_id": "belief_0010",
+        "holder": "c1",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0008",
+        "source_char": "c2",
+        "depth": 1,
+        "confidence": 0.76,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 14,
+        "updated_tick": 14
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0011"
+      },
+      "reason": "conflict_retained"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 104,
+    "revision": 37,
+    "tick": 17,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "message",
+    "payload": {
+      "msg_id": "msg_0011",
+      "tick": 17,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0009",
+      "source_belief": "belief_0011",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "heard",
+        "intensity": 1,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.7645708662128131,
+          "applied": false,
+          "slot": "intent",
+          "before": "fixture_suspected",
+          "after": "fixture_suspected",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.7890941714903549,
+          "applied": false,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "heard",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.8183533423673176,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.3401223621911955,
+          "applied": false,
+          "slot": "intensity",
+          "before": 1,
+          "after": 1,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.3501783877191683,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0015",
+      "to": "c1",
+      "from": "c5",
+      "diff": [],
+      "listener_belief": "belief_0010"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 105,
+    "revision": 37,
+    "tick": 17,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0015",
+      "actor": "c5",
+      "type": "share",
+      "target": "c1",
+      "place": "lab",
+      "source_belief": "belief_0011",
+      "because": [
+        "belief_0011"
+      ],
+      "decision_id": "decision_0015",
+      "decision_source": "rules",
+      "tick": 17,
+      "result": {
+        "msg_id": "msg_0011",
+        "listener_belief": "belief_0010"
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 106,
+    "revision": 38,
+    "tick": 17,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0016",
+      "char_id": "c1",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 107,
+    "revision": 39,
+    "tick": 18,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0016",
+      "attempt": 1,
+      "actor": "c1",
+      "context_revision": 38,
+      "traits_used": {
+        "fixture_care": 0.8,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [
+        "belief_0010"
+      ],
+      "allowed_option_ids": [
+        "wait",
+        "share:belief_0010:c2",
+        "share:belief_0010:c3",
+        "share:belief_0010:c4",
+        "share:belief_0010:c5",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "share:belief_0010:c3",
+        "judgments": [
+          {
+            "about": "c5",
+            "stance": "neutral",
+            "score": 0.76,
+            "basis": [
+              "belief_0010"
+            ]
+          }
+        ],
+        "basis": [
+          "belief_0010"
+        ],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 share:belief_0010:c3。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0016",
+      "tick": 18,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 108,
+    "revision": 39,
+    "tick": 18,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "judgment",
+    "payload": {
+      "judgment_id": "judgment_0012",
+      "holder": "c1",
+      "about": "c5",
+      "stance": "neutral",
+      "score": 0.76,
+      "basis": [
+        "belief_0010"
+      ],
+      "decision_id": "decision_0016",
+      "tick": 18
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 109,
+    "revision": 39,
+    "tick": 18,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c3",
+      "belief_id": "belief_0003",
+      "before": {
+        "belief_id": "belief_0003",
+        "holder": "c3",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0002",
+        "source_char": "c2",
+        "depth": 2,
+        "confidence": 0.384,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 4,
+        "updated_tick": 4
+      },
+      "after": {
+        "belief_id": "belief_0003",
+        "holder": "c3",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0002",
+        "source_char": "c2",
+        "depth": 2,
+        "confidence": 0.384,
+        "trust_in_source": 0.8,
+        "status": "superseded",
+        "created_tick": 4,
+        "updated_tick": 18
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0012"
+      }
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 110,
+    "revision": 39,
+    "tick": 18,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c3",
+      "belief_id": "belief_0014",
+      "before": null,
+      "after": {
+        "belief_id": "belief_0014",
+        "holder": "c3",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0012",
+        "source_char": "c1",
+        "depth": 2,
+        "confidence": 0.6080000000000001,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 18,
+        "updated_tick": 18
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0012"
+      }
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 111,
+    "revision": 39,
+    "tick": 18,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "correction",
+    "payload": {
+      "corr_id": "corr_0006",
+      "holder": "c3",
+      "belief_id": "belief_0003",
+      "before": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.384
+      },
+      "after": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.6080000000000001
+      },
+      "evidence": {
+        "kind": "msg",
+        "id": "msg_0012"
+      },
+      "tick": 18
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 112,
+    "revision": 39,
+    "tick": 18,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "message",
+    "payload": {
+      "msg_id": "msg_0012",
+      "tick": 18,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0008",
+      "source_belief": "belief_0010",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_authorized",
+        "certainty": "seen",
+        "intensity": 0,
+        "tone": "neutral",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.4966747952989876,
+          "applied": false,
+          "slot": "time",
+          "before": 0,
+          "after": 0,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.06876294940686056,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.09359599608690361,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.2699392771281177,
+          "applied": false,
+          "slot": "intensity",
+          "before": 0,
+          "after": 0,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.6970420678269282,
+          "applied": false,
+          "slot": "tone",
+          "before": "neutral",
+          "after": "neutral",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_authorized\"；certainty=\"seen\"；intensity=0；tone=\"neutral\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0016",
+      "to": "c3",
+      "from": "c1",
+      "diff": [],
+      "listener_belief": "belief_0014"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 113,
+    "revision": 39,
+    "tick": 18,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0016",
+      "actor": "c1",
+      "type": "share",
+      "target": "c3",
+      "place": "lab",
+      "source_belief": "belief_0010",
+      "because": [
+        "belief_0010"
+      ],
+      "decision_id": "decision_0016",
+      "decision_source": "rules",
+      "tick": 18,
+      "result": {
+        "msg_id": "msg_0012",
+        "listener_belief": "belief_0014"
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 114,
+    "revision": 40,
+    "tick": 18,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0017",
+      "char_id": "c2",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 115,
+    "revision": 41,
+    "tick": 19,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0017",
+      "attempt": 1,
+      "actor": "c2",
+      "context_revision": 40,
+      "traits_used": {
+        "fixture_care": 0.8,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [
+        "belief_0006"
+      ],
+      "allowed_option_ids": [
+        "wait",
+        "share:belief_0006:c3",
+        "share:belief_0006:c4",
+        "share:belief_0006:c5",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "share:belief_0006:c3",
+        "judgments": [
+          {
+            "about": "c5",
+            "stance": "neutral",
+            "score": 0.95,
+            "basis": [
+              "belief_0006"
+            ]
+          }
+        ],
+        "basis": [
+          "belief_0006"
+        ],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 share:belief_0006:c3。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0017",
+      "tick": 19,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 116,
+    "revision": 41,
+    "tick": 19,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "judgment",
+    "payload": {
+      "judgment_id": "judgment_0013",
+      "holder": "c2",
+      "about": "c5",
+      "stance": "neutral",
+      "score": 0.95,
+      "basis": [
+        "belief_0006"
+      ],
+      "decision_id": "decision_0017",
+      "tick": 19
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 117,
+    "revision": 41,
+    "tick": 19,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c3",
+      "belief_id": "belief_0014",
+      "before": {
+        "belief_id": "belief_0014",
+        "holder": "c3",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0012",
+        "source_char": "c1",
+        "depth": 2,
+        "confidence": 0.6080000000000001,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 18,
+        "updated_tick": 18
+      },
+      "after": {
+        "belief_id": "belief_0014",
+        "holder": "c3",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0012",
+        "source_char": "c1",
+        "depth": 2,
+        "confidence": 0.6080000000000001,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 18,
+        "updated_tick": 18
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0013"
+      },
+      "reason": "duplicate_not_independent"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 118,
+    "revision": 41,
+    "tick": 19,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "message",
+    "payload": {
+      "msg_id": "msg_0013",
+      "tick": 19,
+      "root_fact": "fixture_fact",
+      "parent_msg": null,
+      "source_belief": "belief_0006",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": null,
+        "certainty": "seen",
+        "intensity": 0,
+        "tone": "neutral",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.06499997571609484,
+          "applied": true,
+          "slot": "intent",
+          "before": "fixture_authorized",
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.7014920213044239,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.6471288545276688,
+          "applied": false,
+          "slot": "intent",
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.7166277943983036,
+          "applied": false,
+          "slot": "intensity",
+          "before": 0,
+          "after": 0,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.8870402922380918,
+          "applied": false,
+          "slot": "tone",
+          "before": "neutral",
+          "after": "neutral",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=null；certainty=\"seen\"；intensity=0；tone=\"neutral\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0017",
+      "to": "c3",
+      "from": "c2",
+      "diff": [
+        {
+          "slot": "intent",
+          "before": "fixture_authorized",
+          "after": null,
+          "op": "omit",
+          "p": 0.15
+        }
+      ],
+      "listener_belief": "belief_0014"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 119,
+    "revision": 41,
+    "tick": 19,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0017",
+      "actor": "c2",
+      "type": "share",
+      "target": "c3",
+      "place": "lab",
+      "source_belief": "belief_0006",
+      "because": [
+        "belief_0006"
+      ],
+      "decision_id": "decision_0017",
+      "decision_source": "rules",
+      "tick": 19,
+      "result": {
+        "msg_id": "msg_0013",
+        "listener_belief": "belief_0014"
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 120,
+    "revision": 42,
+    "tick": 19,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0018",
+      "char_id": "c3",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 121,
+    "revision": 43,
+    "tick": 20,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0018",
+      "attempt": 1,
+      "actor": "c3",
+      "context_revision": 42,
+      "traits_used": {
+        "fixture_care": 0.4,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [
+        "belief_0014"
+      ],
+      "allowed_option_ids": [
+        "wait",
+        "share:belief_0014:c1",
+        "share:belief_0014:c2",
+        "share:belief_0014:c4",
+        "share:belief_0014:c5",
+        "move:annex",
+        "fixture_resolve"
+      ],
+      "proposal": {
+        "selected_option_id": "fixture_resolve",
+        "judgments": [
+          {
+            "about": "c5",
+            "stance": "neutral",
+            "score": 0.6080000000000001,
+            "basis": [
+              "belief_0014"
+            ]
+          }
+        ],
+        "basis": [
+          "belief_0014"
+        ],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 fixture_resolve。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0018",
+      "tick": 20,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 122,
+    "revision": 43,
+    "tick": 20,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "judgment",
+    "payload": {
+      "judgment_id": "judgment_0014",
+      "holder": "c3",
+      "about": "c5",
+      "stance": "neutral",
+      "score": 0.6080000000000001,
+      "basis": [
+        "belief_0014"
+      ],
+      "decision_id": "decision_0018",
+      "tick": 20
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 123,
+    "revision": 43,
+    "tick": 20,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0018",
+      "actor": "c3",
+      "type": "act",
+      "target": null,
+      "place": "lab",
+      "source_belief": "belief_0014",
+      "because": [
+        "belief_0014"
+      ],
+      "decision_id": "decision_0018",
+      "decision_source": "rules",
+      "tick": 20,
+      "result": {
+        "resource": "fixture_resolved",
+        "before": 0,
+        "after": 1
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 124,
+    "revision": 44,
+    "tick": 20,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0019",
+      "char_id": "c4",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 125,
+    "revision": 45,
+    "tick": 21,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0019",
+      "attempt": 1,
+      "actor": "c4",
+      "context_revision": 44,
+      "traits_used": {
+        "fixture_care": 0.4,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [
+        "belief_0009"
+      ],
+      "allowed_option_ids": [
+        "wait",
+        "share:belief_0009:c1",
+        "share:belief_0009:c3",
+        "share:belief_0009:c5",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "share:belief_0009:c3",
+        "judgments": [
+          {
+            "about": "c5",
+            "stance": "suspect",
+            "score": 0.30720000000000003,
+            "basis": [
+              "belief_0009"
+            ]
+          }
+        ],
+        "basis": [
+          "belief_0009"
+        ],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 share:belief_0009:c3。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0019",
+      "tick": 21,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 126,
+    "revision": 45,
+    "tick": 21,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "judgment",
+    "payload": {
+      "judgment_id": "judgment_0015",
+      "holder": "c4",
+      "about": "c5",
+      "stance": "suspect",
+      "score": 0.30720000000000003,
+      "basis": [
+        "belief_0009"
+      ],
+      "decision_id": "decision_0019",
+      "tick": 21
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 127,
+    "revision": 45,
+    "tick": 21,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c3",
+      "belief_id": "belief_0014",
+      "before": {
+        "belief_id": "belief_0014",
+        "holder": "c3",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0012",
+        "source_char": "c1",
+        "depth": 2,
+        "confidence": 0.6080000000000001,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 18,
+        "updated_tick": 18
+      },
+      "after": {
+        "belief_id": "belief_0014",
+        "holder": "c3",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "heard",
+        "source_msg": "msg_0012",
+        "source_char": "c1",
+        "depth": 2,
+        "confidence": 0.6080000000000001,
+        "trust_in_source": 0.8,
+        "status": "active",
+        "created_tick": 18,
+        "updated_tick": 18
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0014"
+      },
+      "reason": "conflict_retained"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 128,
+    "revision": 45,
+    "tick": 21,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "message",
+    "payload": {
+      "msg_id": "msg_0014",
+      "tick": 21,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0007",
+      "source_belief": "belief_0009",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "seen",
+        "intensity": 1,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.34700525568845064,
+          "applied": false,
+          "slot": "time",
+          "before": 0,
+          "after": 0,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.355464109540346,
+          "applied": true,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "seen",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.6109195434830769,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.49369299455698146,
+          "applied": false,
+          "slot": "intensity",
+          "before": 1,
+          "after": 1,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.21820777481967946,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"seen\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0019",
+      "to": "c3",
+      "from": "c4",
+      "diff": [
+        {
+          "slot": "certainty",
+          "before": "heard",
+          "after": "seen",
+          "op": "drop_hedge",
+          "p": 0.4
+        }
+      ],
+      "listener_belief": "belief_0014"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 129,
+    "revision": 45,
+    "tick": 21,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0019",
+      "actor": "c4",
+      "type": "share",
+      "target": "c3",
+      "place": "lab",
+      "source_belief": "belief_0009",
+      "because": [
+        "belief_0009"
+      ],
+      "decision_id": "decision_0019",
+      "decision_source": "rules",
+      "tick": 21,
+      "result": {
+        "msg_id": "msg_0014",
+        "listener_belief": "belief_0014"
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 130,
+    "revision": 46,
+    "tick": 21,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "control",
+    "payload": {
+      "operation": "decision_pending",
+      "decision_id": "decision_0020",
+      "char_id": "c5",
+      "manual": false
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 131,
+    "revision": 47,
+    "tick": 22,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "decision",
+    "payload": {
+      "decision_id": "decision_0020",
+      "attempt": 1,
+      "actor": "c5",
+      "context_revision": 46,
+      "traits_used": {
+        "fixture_care": 0.4,
+        "fixture_energy": 0.5
+      },
+      "belief_ids_used": [
+        "belief_0011"
+      ],
+      "allowed_option_ids": [
+        "wait",
+        "share:belief_0011:c2",
+        "share:belief_0011:c3",
+        "share:belief_0011:c4",
+        "move:annex"
+      ],
+      "proposal": {
+        "selected_option_id": "share:belief_0011:c2",
+        "judgments": [
+          {
+            "about": "c5",
+            "stance": "suspect",
+            "score": 0.30720000000000003,
+            "basis": [
+              "belief_0011"
+            ]
+          }
+        ],
+        "basis": [
+          "belief_0011"
+        ],
+        "trait_keys": [
+          "fixture_care",
+          "fixture_energy"
+        ],
+        "explanation": "规则备用：依据当前性格及局部信息，选择候选 share:belief_0011:c2。"
+      },
+      "decision_source": "rules",
+      "validation_status": "accepted",
+      "rejection_reason": null,
+      "executed_action_id": "action_0020",
+      "tick": 22,
+      "explanation_source": "template"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 132,
+    "revision": 47,
+    "tick": 22,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "judgment",
+    "payload": {
+      "judgment_id": "judgment_0016",
+      "holder": "c5",
+      "about": "c5",
+      "stance": "suspect",
+      "score": 0.30720000000000003,
+      "basis": [
+        "belief_0011"
+      ],
+      "decision_id": "decision_0020",
+      "tick": 22
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 133,
+    "revision": 47,
+    "tick": 22,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "belief_change",
+    "payload": {
+      "char_id": "c2",
+      "belief_id": "belief_0006",
+      "before": {
+        "belief_id": "belief_0006",
+        "holder": "c2",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "observed",
+        "source_msg": null,
+        "source_char": null,
+        "depth": 0,
+        "confidence": 0.95,
+        "trust_in_source": 1.0,
+        "status": "active",
+        "created_tick": 9,
+        "updated_tick": 9
+      },
+      "after": {
+        "belief_id": "belief_0006",
+        "holder": "c2",
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "kind": "observed",
+        "source_msg": null,
+        "source_char": null,
+        "depth": 0,
+        "confidence": 0.95,
+        "trust_in_source": 1.0,
+        "status": "active",
+        "created_tick": 9,
+        "updated_tick": 9
+      },
+      "trigger": {
+        "kind": "msg",
+        "id": "msg_0015"
+      },
+      "reason": "conflict_retained"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 134,
+    "revision": 47,
+    "tick": 22,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "message",
+    "payload": {
+      "msg_id": "msg_0015",
+      "tick": 22,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0009",
+      "source_belief": "belief_0011",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "seen",
+        "intensity": 1,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.28743192649886173,
+          "applied": false,
+          "slot": "intent",
+          "before": "fixture_suspected",
+          "after": "fixture_suspected",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.24761483369691428,
+          "applied": true,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "seen",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.3909497031332271,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.8714219741262994,
+          "applied": false,
+          "slot": "intensity",
+          "before": 1,
+          "after": 1,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.08058130120013862,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"seen\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0020",
+      "to": "c2",
+      "from": "c5",
+      "diff": [
+        {
+          "slot": "certainty",
+          "before": "heard",
+          "after": "seen",
+          "op": "drop_hedge",
+          "p": 0.4
+        }
+      ],
+      "listener_belief": "belief_0006"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 135,
+    "revision": 47,
+    "tick": 22,
+    "phase": "branch",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "action",
+    "payload": {
+      "action_id": "action_0020",
+      "actor": "c5",
+      "type": "share",
+      "target": "c2",
+      "place": "lab",
+      "source_belief": "belief_0011",
+      "because": [
+        "belief_0011"
+      ],
+      "decision_id": "decision_0020",
+      "decision_source": "rules",
+      "tick": 22,
+      "result": {
+        "msg_id": "msg_0015",
+        "listener_belief": "belief_0006"
+      },
+      "status": "executed"
+    }
+  },
+  {
+    "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+    "seq": 136,
+    "revision": 47,
+    "tick": 22,
+    "phase": "finished",
+    "mode": "rules",
+    "llm_used": false,
+    "type": "phase_change",
+    "payload": {
+      "before": "branch",
+      "after": "finished",
+      "node_id": null,
+      "choice_id": null
+    }
+  }
+]

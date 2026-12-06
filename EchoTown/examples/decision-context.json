@@ -1,0 +1,146 @@
+{
+  "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+  "revision": 8,
+  "decision_id": "decision_0001",
+  "manual": false,
+  "phase": "branch",
+  "character": {
+    "char_id": "c1",
+    "name": "技术角色1",
+    "role": "fixture",
+    "persona_zh": "仅用于接口测试的占位角色",
+    "tags": [
+      "fixture"
+    ],
+    "traits": {
+      "fixture_care": 0.8,
+      "fixture_energy": 0.5
+    },
+    "location": "lab"
+  },
+  "trait_schema": [
+    {
+      "key": "fixture_care",
+      "name": "测试谨慎参数",
+      "description": "仅测试配置化属性，不代表正式人格维度"
+    },
+    {
+      "key": "fixture_energy",
+      "name": "测试活跃参数",
+      "description": "仅测试属性变化与决策上下文"
+    }
+  ],
+  "beliefs": [
+    {
+      "belief_id": "belief_0001",
+      "holder": "c1",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": null,
+        "certainty": "guess",
+        "intensity": 0,
+        "tone": "neutral",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "kind": "observed",
+      "source_msg": null,
+      "source_char": null,
+      "depth": 0,
+      "confidence": 0.6,
+      "trust_in_source": 1.0,
+      "status": "active",
+      "created_tick": 2,
+      "updated_tick": 2
+    }
+  ],
+  "judgments": [],
+  "recent_experiences": [
+    {
+      "kind": "choice",
+      "choice_id": "choice_0001",
+      "label": "测试选项：增加谨慎参数",
+      "before": {
+        "fixture_care": 0.4,
+        "fixture_energy": 0.5
+      },
+      "after": {
+        "fixture_care": 0.8,
+        "fixture_energy": 0.5
+      }
+    },
+    {
+      "kind": "observation",
+      "observation_id": "obs_0001",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": null,
+        "certainty": "guess",
+        "intensity": 0,
+        "tone": "neutral",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      }
+    }
+  ],
+  "known_relations": {
+    "c2": 0.8,
+    "c3": 0.8,
+    "c4": 0.8,
+    "c5": 0.8
+  },
+  "allowed_actions": [
+    {
+      "option_id": "wait",
+      "type": "wait",
+      "target": null,
+      "place": null,
+      "source_belief": null,
+      "description": "等待"
+    },
+    {
+      "option_id": "share:belief_0001:c2",
+      "type": "share",
+      "target": "c2",
+      "place": "lab",
+      "source_belief": "belief_0001",
+      "description": "向在场角色转述已有信息"
+    },
+    {
+      "option_id": "share:belief_0001:c3",
+      "type": "share",
+      "target": "c3",
+      "place": "lab",
+      "source_belief": "belief_0001",
+      "description": "向在场角色转述已有信息"
+    },
+    {
+      "option_id": "share:belief_0001:c4",
+      "type": "share",
+      "target": "c4",
+      "place": "lab",
+      "source_belief": "belief_0001",
+      "description": "向在场角色转述已有信息"
+    },
+    {
+      "option_id": "share:belief_0001:c5",
+      "type": "share",
+      "target": "c5",
+      "place": "lab",
+      "source_belief": "belief_0001",
+      "description": "向在场角色转述已有信息"
+    },
+    {
+      "option_id": "move:annex",
+      "type": "move",
+      "target": null,
+      "place": "annex",
+      "source_belief": null,
+      "description": "前往公开地点 annex"
+    }
+  ]
+}

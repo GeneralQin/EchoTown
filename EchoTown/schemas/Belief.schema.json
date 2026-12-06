@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Belief",
+  "type": "object",
+  "properties": {
+    "belief_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "holder": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "claim": {
+      "type": "object",
+      "properties": {
+        "actor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "act": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "object": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "place": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "time": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "intent": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "certainty": {
+          "enum": [
+            "seen",
+            "heard",
+            "guess"
+          ]
+        },
+        "intensity": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ]
+        },
+        "tone": {
+          "enum": [
+            "neutral",
+            "negative"
+          ]
+        }
+      },
+      "required": [
+        "actor",
+        "act",
+        "object",
+        "place",
+        "time",
+        "intent",
+        "certainty",
+        "intensity",
+        "tone"
+      ],
+      "additionalProperties": false
+    },
+    "kind": {
+      "enum": [
+        "observed",
+        "heard",
+        "inferred"
+      ]
+    },
+    "source_msg": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source_char": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "depth": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "trust_in_source": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "status": {
+      "enum": [
+        "active",
+        "superseded"
+      ]
+    },
+    "created_tick": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "updated_tick": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "belief_id",
+    "holder",
+    "claim",
+    "kind",
+    "source_msg",
+    "source_char",
+    "depth",
+    "confidence",
+    "trust_in_source",
+    "status",
+    "created_tick",
+    "updated_tick"
+  ],
+  "additionalProperties": false
+}

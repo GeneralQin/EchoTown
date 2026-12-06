@@ -1,0 +1,16 @@
+/* 舞台叠加层公用样式（名牌、气泡）。窗口 M 负责维护，其他窗口只引用类名。 */
+.gx-stage { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0a0e1c; }
+.gx-stage__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.gx-stage__overlay { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.gx-anchor { position: absolute; left: 0; top: 0; will-change: transform; }
+.gx-tag { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; font: 700 12px/1 "Microsoft YaHei UI", sans-serif; color: #e8efff; padding: 3px 7px; background: rgba(8, 11, 26, .78); border: 1px solid color-mix(in srgb, var(--accent, #9fb2e0) 70%, transparent); border-radius: 4px; letter-spacing: .04em; }
+.gx-tag[data-mine="true"] { color: #fff2c9; border-color: #ffd47a; box-shadow: 0 0 10px rgba(255, 212, 122, .45); }
+.gx-tag[data-selected="true"] { outline: 2px solid #ffd47a; }
+.gx-bubble { position: absolute; transform: translate(-50%, -100%); width: max-content; max-width: 220px; padding: 7px 11px; color: #1b1530; background: #f4efe0; border: 2px solid #0a0e1c; border-radius: 6px; font: 600 13px/1.5 "Microsoft YaHei UI", sans-serif; box-shadow: 0 4px 0 rgba(0, 0, 0, .35); animation: gx-pop .22s ease-out; }
+.gx-bubble::after { content: ""; position: absolute; left: 50%; top: 100%; width: 8px; height: 8px; margin: -5px 0 0 -4px; background: #f4efe0; border-right: 2px solid #0a0e1c; border-bottom: 2px solid #0a0e1c; transform: rotate(45deg); }
+@keyframes gx-pop { from { opacity: 0; transform: translate(-50%, -88%) scale(.85); } to { opacity: 1; transform: translate(-50%, -100%) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .gx-bubble { animation: none; } }
+
+/* PoseLineup：角色摆姿势一排（标题页/选角页） */
+.gx-pose { display: flex; align-items: flex-end; justify-content: center; gap: 0; pointer-events: none; }
+.gx-pose__fig { display: block; flex: none; image-rendering: pixelated; }

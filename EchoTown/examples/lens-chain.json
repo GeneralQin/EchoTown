@@ -1,0 +1,2118 @@
+{
+  "run_id": "df8a3d85cab247569b2b2020250b5f1f",
+  "fact": {
+    "fact_id": "fixture_fact",
+    "tick": 0,
+    "claim": {
+      "actor": "c5",
+      "act": "fixture_transfer",
+      "object": "fixture_item",
+      "place": "lab",
+      "time": 0,
+      "intent": "fixture_authorized",
+      "certainty": "seen",
+      "intensity": 0,
+      "tone": "neutral"
+    }
+  },
+  "initial_observations": [
+    {
+      "observation_id": "obs_0001",
+      "holder": "c1",
+      "fact_id": "fixture_fact",
+      "tick": 2,
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": null,
+        "certainty": "guess",
+        "intensity": 0,
+        "tone": "neutral",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "visible_slots": [
+        "actor",
+        "act",
+        "object",
+        "place",
+        "time"
+      ],
+      "initial": true,
+      "evidence_id": null,
+      "gaps": [
+        {
+          "slot": "intent",
+          "before": "fixture_authorized",
+          "after": null
+        },
+        {
+          "slot": "certainty",
+          "before": "seen",
+          "after": "guess"
+        },
+        {
+          "slot": "intensity",
+          "before": 0,
+          "after": 0
+        },
+        {
+          "slot": "tone",
+          "before": "neutral",
+          "after": "neutral"
+        }
+      ]
+    }
+  ],
+  "hops": [
+    {
+      "msg_id": "msg_0001",
+      "tick": 3,
+      "root_fact": "fixture_fact",
+      "parent_msg": null,
+      "source_belief": "belief_0001",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "heard",
+        "intensity": 0,
+        "tone": "neutral",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.32383276483316237,
+          "applied": false,
+          "slot": "place",
+          "before": "lab",
+          "after": "lab",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.3948234964231735,
+          "applied": true,
+          "slot": "certainty",
+          "before": "guess",
+          "after": "heard",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.04828642362681235,
+          "applied": true,
+          "slot": "intent",
+          "before": null,
+          "after": "fixture_suspected",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.5827880059033551,
+          "applied": false,
+          "slot": "intensity",
+          "before": 0,
+          "after": 0,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.9097040631431023,
+          "applied": false,
+          "slot": "tone",
+          "before": "neutral",
+          "after": "neutral",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=0；tone=\"neutral\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0001",
+      "to": "c2",
+      "from": "c1",
+      "diff": [
+        {
+          "slot": "certainty",
+          "before": "guess",
+          "after": "heard",
+          "op": "drop_hedge",
+          "p": 0.4
+        },
+        {
+          "slot": "intent",
+          "before": null,
+          "after": "fixture_suspected",
+          "op": "infer",
+          "p": 0.4
+        }
+      ],
+      "listener_belief": "belief_0002",
+      "claim_text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=0；tone=\"neutral\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\""
+    },
+    {
+      "msg_id": "msg_0002",
+      "tick": 4,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0001",
+      "source_belief": "belief_0002",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "heard",
+        "intensity": 1,
+        "tone": "neutral",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.21469818083566172,
+          "applied": false,
+          "slot": "place",
+          "before": "lab",
+          "after": "lab",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.4336456836623859,
+          "applied": false,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "heard",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.06985542357461894,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.09071301334386506,
+          "applied": true,
+          "slot": "intensity",
+          "before": 0,
+          "after": 1,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.42451918914251396,
+          "applied": false,
+          "slot": "tone",
+          "before": "neutral",
+          "after": "neutral",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"neutral\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0002",
+      "to": "c3",
+      "from": "c2",
+      "diff": [
+        {
+          "slot": "intensity",
+          "before": 0,
+          "after": 1,
+          "op": "exaggerate",
+          "p": 0.2
+        }
+      ],
+      "listener_belief": "belief_0003",
+      "claim_text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"neutral\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\""
+    },
+    {
+      "msg_id": "msg_0003",
+      "tick": 5,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0002",
+      "source_belief": "belief_0003",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "heard",
+        "intensity": 1,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.8268521246720381,
+          "applied": false,
+          "slot": "place",
+          "before": "lab",
+          "after": "lab",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.9474497007074875,
+          "applied": false,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "heard",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.6306259157317371,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.5829969044604073,
+          "applied": false,
+          "slot": "intensity",
+          "before": 1,
+          "after": 1,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.061862048336140396,
+          "applied": true,
+          "slot": "tone",
+          "before": "neutral",
+          "after": "negative",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0003",
+      "to": "c1",
+      "from": "c3",
+      "diff": [
+        {
+          "slot": "tone",
+          "before": "neutral",
+          "after": "negative",
+          "op": "taint",
+          "p": 0.3
+        }
+      ],
+      "listener_belief": "belief_0004",
+      "claim_text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\""
+    },
+    {
+      "msg_id": "msg_0004",
+      "tick": 8,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0003",
+      "source_belief": "belief_0004",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "heard",
+        "intensity": 1,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.5855414226403868,
+          "applied": false,
+          "slot": "place",
+          "before": "lab",
+          "after": "lab",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.9762551055929201,
+          "applied": false,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "heard",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.04658268061775628,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.8584684590486795,
+          "applied": false,
+          "slot": "intensity",
+          "before": 1,
+          "after": 1,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.28960928633167626,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0006",
+      "to": "c2",
+      "from": "c1",
+      "diff": [],
+      "listener_belief": "belief_0005",
+      "claim_text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\""
+    },
+    {
+      "msg_id": "msg_0005",
+      "tick": 10,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0002",
+      "source_belief": "belief_0003",
+      "claim": {
+        "place": null,
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "heard",
+        "intensity": 1,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.14425508335743753,
+          "applied": true,
+          "slot": "place",
+          "before": "lab",
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.5709136896467344,
+          "applied": false,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "heard",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.5602572770128127,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.6820026947612046,
+          "applied": false,
+          "slot": "intensity",
+          "before": 1,
+          "after": 1,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.10305571244359135,
+          "applied": true,
+          "slot": "tone",
+          "before": "neutral",
+          "after": "negative",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=null；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0008",
+      "to": "c4",
+      "from": "c3",
+      "diff": [
+        {
+          "slot": "place",
+          "before": "lab",
+          "after": null,
+          "op": "omit",
+          "p": 0.15
+        },
+        {
+          "slot": "tone",
+          "before": "neutral",
+          "after": "negative",
+          "op": "taint",
+          "p": 0.3
+        }
+      ],
+      "listener_belief": "belief_0007",
+      "claim_text": "place=null；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\""
+    },
+    {
+      "msg_id": "msg_0006",
+      "tick": 11,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0005",
+      "source_belief": "belief_0007",
+      "claim": {
+        "place": null,
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "seen",
+        "intensity": 2,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.5712043914117922,
+          "applied": false,
+          "slot": "time",
+          "before": 0,
+          "after": 0,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.3723975427257312,
+          "applied": true,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "seen",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.5477444657095578,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.06278897497332314,
+          "applied": true,
+          "slot": "intensity",
+          "before": 1,
+          "after": 2,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.05960116996623266,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=null；time=0；intent=\"fixture_suspected\"；certainty=\"seen\"；intensity=2；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0009",
+      "to": "c1",
+      "from": "c4",
+      "diff": [
+        {
+          "slot": "certainty",
+          "before": "heard",
+          "after": "seen",
+          "op": "drop_hedge",
+          "p": 0.4
+        },
+        {
+          "slot": "intensity",
+          "before": 1,
+          "after": 2,
+          "op": "exaggerate",
+          "p": 0.2
+        }
+      ],
+      "listener_belief": "belief_0004",
+      "claim_text": "place=null；time=0；intent=\"fixture_suspected\"；certainty=\"seen\"；intensity=2；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\""
+    },
+    {
+      "msg_id": "msg_0007",
+      "tick": 13,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0003",
+      "source_belief": "belief_0004",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "heard",
+        "intensity": 1,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.20595871281932654,
+          "applied": false,
+          "slot": "intent",
+          "before": "fixture_suspected",
+          "after": "fixture_suspected",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.5317202465801857,
+          "applied": false,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "heard",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.777228774980807,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.465601865839674,
+          "applied": false,
+          "slot": "intensity",
+          "before": 1,
+          "after": 1,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.9234413836388615,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0011",
+      "to": "c4",
+      "from": "c1",
+      "diff": [],
+      "listener_belief": "belief_0009",
+      "claim_text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\""
+    },
+    {
+      "msg_id": "msg_0008",
+      "tick": 14,
+      "root_fact": "fixture_fact",
+      "parent_msg": null,
+      "source_belief": "belief_0006",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_authorized",
+        "certainty": "seen",
+        "intensity": 0,
+        "tone": "neutral",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.36158235594456634,
+          "applied": false,
+          "slot": "place",
+          "before": "lab",
+          "after": "lab",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.7943794815224912,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.6989944337295713,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.24409651072215288,
+          "applied": false,
+          "slot": "intensity",
+          "before": 0,
+          "after": 0,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.574423710258671,
+          "applied": false,
+          "slot": "tone",
+          "before": "neutral",
+          "after": "neutral",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_authorized\"；certainty=\"seen\"；intensity=0；tone=\"neutral\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0012",
+      "to": "c1",
+      "from": "c2",
+      "diff": [],
+      "listener_belief": "belief_0010",
+      "claim_text": "place=\"lab\"；time=0；intent=\"fixture_authorized\"；certainty=\"seen\"；intensity=0；tone=\"neutral\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\""
+    },
+    {
+      "msg_id": "msg_0009",
+      "tick": 15,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0002",
+      "source_belief": "belief_0003",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "heard",
+        "intensity": 1,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.5251965038114514,
+          "applied": false,
+          "slot": "time",
+          "before": 0,
+          "after": 0,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.7294452894392176,
+          "applied": false,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "heard",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.2879377648901865,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.9801748474925821,
+          "applied": false,
+          "slot": "intensity",
+          "before": 1,
+          "after": 1,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.11806577825496212,
+          "applied": true,
+          "slot": "tone",
+          "before": "neutral",
+          "after": "negative",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0013",
+      "to": "c5",
+      "from": "c3",
+      "diff": [
+        {
+          "slot": "tone",
+          "before": "neutral",
+          "after": "negative",
+          "op": "taint",
+          "p": 0.3
+        }
+      ],
+      "listener_belief": "belief_0011",
+      "claim_text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\""
+    },
+    {
+      "msg_id": "msg_0010",
+      "tick": 16,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0007",
+      "source_belief": "belief_0009",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "seen",
+        "intensity": 2,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.4181228217852272,
+          "applied": false,
+          "slot": "time",
+          "before": 0,
+          "after": 0,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.15198453466050477,
+          "applied": true,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "seen",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.4889631004758056,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.03920725704743766,
+          "applied": true,
+          "slot": "intensity",
+          "before": 1,
+          "after": 2,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.6682158565343952,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"seen\"；intensity=2；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0014",
+      "to": "c2",
+      "from": "c4",
+      "diff": [
+        {
+          "slot": "certainty",
+          "before": "heard",
+          "after": "seen",
+          "op": "drop_hedge",
+          "p": 0.4
+        },
+        {
+          "slot": "intensity",
+          "before": 1,
+          "after": 2,
+          "op": "exaggerate",
+          "p": 0.2
+        }
+      ],
+      "listener_belief": "belief_0006",
+      "claim_text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"seen\"；intensity=2；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\""
+    },
+    {
+      "msg_id": "msg_0011",
+      "tick": 17,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0009",
+      "source_belief": "belief_0011",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "heard",
+        "intensity": 1,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.7645708662128131,
+          "applied": false,
+          "slot": "intent",
+          "before": "fixture_suspected",
+          "after": "fixture_suspected",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.7890941714903549,
+          "applied": false,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "heard",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.8183533423673176,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.3401223621911955,
+          "applied": false,
+          "slot": "intensity",
+          "before": 1,
+          "after": 1,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.3501783877191683,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0015",
+      "to": "c1",
+      "from": "c5",
+      "diff": [],
+      "listener_belief": "belief_0010",
+      "claim_text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"heard\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\""
+    },
+    {
+      "msg_id": "msg_0012",
+      "tick": 18,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0008",
+      "source_belief": "belief_0010",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_authorized",
+        "certainty": "seen",
+        "intensity": 0,
+        "tone": "neutral",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.4966747952989876,
+          "applied": false,
+          "slot": "time",
+          "before": 0,
+          "after": 0,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.06876294940686056,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.09359599608690361,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.2699392771281177,
+          "applied": false,
+          "slot": "intensity",
+          "before": 0,
+          "after": 0,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.6970420678269282,
+          "applied": false,
+          "slot": "tone",
+          "before": "neutral",
+          "after": "neutral",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_authorized\"；certainty=\"seen\"；intensity=0；tone=\"neutral\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0016",
+      "to": "c3",
+      "from": "c1",
+      "diff": [],
+      "listener_belief": "belief_0014",
+      "claim_text": "place=\"lab\"；time=0；intent=\"fixture_authorized\"；certainty=\"seen\"；intensity=0；tone=\"neutral\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\""
+    },
+    {
+      "msg_id": "msg_0013",
+      "tick": 19,
+      "root_fact": "fixture_fact",
+      "parent_msg": null,
+      "source_belief": "belief_0006",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": null,
+        "certainty": "seen",
+        "intensity": 0,
+        "tone": "neutral",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.06499997571609484,
+          "applied": true,
+          "slot": "intent",
+          "before": "fixture_authorized",
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.7014920213044239,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.6471288545276688,
+          "applied": false,
+          "slot": "intent",
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.7166277943983036,
+          "applied": false,
+          "slot": "intensity",
+          "before": 0,
+          "after": 0,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.8870402922380918,
+          "applied": false,
+          "slot": "tone",
+          "before": "neutral",
+          "after": "neutral",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=null；certainty=\"seen\"；intensity=0；tone=\"neutral\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0017",
+      "to": "c3",
+      "from": "c2",
+      "diff": [
+        {
+          "slot": "intent",
+          "before": "fixture_authorized",
+          "after": null,
+          "op": "omit",
+          "p": 0.15
+        }
+      ],
+      "listener_belief": "belief_0014",
+      "claim_text": "place=\"lab\"；time=0；intent=null；certainty=\"seen\"；intensity=0；tone=\"neutral\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\""
+    },
+    {
+      "msg_id": "msg_0014",
+      "tick": 21,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0007",
+      "source_belief": "belief_0009",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "seen",
+        "intensity": 1,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.34700525568845064,
+          "applied": false,
+          "slot": "time",
+          "before": 0,
+          "after": 0,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.355464109540346,
+          "applied": true,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "seen",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.6109195434830769,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.49369299455698146,
+          "applied": false,
+          "slot": "intensity",
+          "before": 1,
+          "after": 1,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.21820777481967946,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"seen\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0019",
+      "to": "c3",
+      "from": "c4",
+      "diff": [
+        {
+          "slot": "certainty",
+          "before": "heard",
+          "after": "seen",
+          "op": "drop_hedge",
+          "p": 0.4
+        }
+      ],
+      "listener_belief": "belief_0014",
+      "claim_text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"seen\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\""
+    },
+    {
+      "msg_id": "msg_0015",
+      "tick": 22,
+      "root_fact": "fixture_fact",
+      "parent_msg": "msg_0009",
+      "source_belief": "belief_0011",
+      "claim": {
+        "place": "lab",
+        "time": 0,
+        "intent": "fixture_suspected",
+        "certainty": "seen",
+        "intensity": 1,
+        "tone": "negative",
+        "actor": "c5",
+        "act": "fixture_transfer",
+        "object": "fixture_item"
+      },
+      "ops_applied": [
+        {
+          "op": "omit",
+          "p": 0.15,
+          "roll": 0.28743192649886173,
+          "applied": false,
+          "slot": "intent",
+          "before": "fixture_suspected",
+          "after": "fixture_suspected",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.15,
+              "weight": 1,
+              "contribution": 0.15
+            }
+          ]
+        },
+        {
+          "op": "drop_hedge",
+          "p": 0.4,
+          "roll": 0.24761483369691428,
+          "applied": true,
+          "slot": "certainty",
+          "before": "heard",
+          "after": "seen",
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "infer",
+          "p": 0.4,
+          "roll": 0.3909497031332271,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.4,
+              "weight": 1,
+              "contribution": 0.4
+            }
+          ]
+        },
+        {
+          "op": "exaggerate",
+          "p": 0.2,
+          "roll": 0.8714219741262994,
+          "applied": false,
+          "slot": "intensity",
+          "before": 1,
+          "after": 1,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.2,
+              "weight": 1,
+              "contribution": 0.2
+            }
+          ]
+        },
+        {
+          "op": "taint",
+          "p": 0.3,
+          "roll": 0.08058130120013862,
+          "applied": false,
+          "slot": null,
+          "before": null,
+          "after": null,
+          "factors": [
+            {
+              "name": "base",
+              "value": 0.3,
+              "weight": 1,
+              "contribution": 0.3
+            }
+          ]
+        }
+      ],
+      "channel": "told",
+      "text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"seen\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\"",
+      "text_source": "template",
+      "decision_id": "decision_0020",
+      "to": "c2",
+      "from": "c5",
+      "diff": [
+        {
+          "slot": "certainty",
+          "before": "heard",
+          "after": "seen",
+          "op": "drop_hedge",
+          "p": 0.4
+        }
+      ],
+      "listener_belief": "belief_0006",
+      "claim_text": "place=\"lab\"；time=0；intent=\"fixture_suspected\"；certainty=\"seen\"；intensity=1；tone=\"negative\"；actor=\"c5\"；act=\"fixture_transfer\"；object=\"fixture_item\""
+    }
+  ],
+  "corrections": [
+    {
+      "corr_id": "corr_0001",
+      "holder": "c1",
+      "belief_id": "belief_0001",
+      "before": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": null,
+          "certainty": "guess",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.6
+      },
+      "after": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.30720000000000003
+      },
+      "evidence": {
+        "kind": "msg",
+        "id": "msg_0003"
+      },
+      "tick": 5
+    },
+    {
+      "corr_id": "corr_0002",
+      "holder": "c2",
+      "belief_id": "belief_0002",
+      "before": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.48
+      },
+      "after": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.24576000000000003
+      },
+      "evidence": {
+        "kind": "msg",
+        "id": "msg_0004"
+      },
+      "tick": 8
+    },
+    {
+      "corr_id": "corr_0003",
+      "holder": "c2",
+      "belief_id": "belief_0005",
+      "before": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.24576000000000003
+      },
+      "after": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.95
+      },
+      "evidence": {
+        "kind": "observation",
+        "id": "obs_0002"
+      },
+      "tick": 9
+    },
+    {
+      "corr_id": "corr_0004",
+      "holder": "c4",
+      "belief_id": "belief_0007",
+      "before": {
+        "claim": {
+          "place": null,
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.30720000000000003
+      },
+      "after": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.30720000000000003
+      },
+      "evidence": {
+        "kind": "msg",
+        "id": "msg_0007"
+      },
+      "tick": 13
+    },
+    {
+      "corr_id": "corr_0005",
+      "holder": "c1",
+      "belief_id": "belief_0004",
+      "before": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "negative",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.30720000000000003
+      },
+      "after": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.76
+      },
+      "evidence": {
+        "kind": "msg",
+        "id": "msg_0008"
+      },
+      "tick": 14
+    },
+    {
+      "corr_id": "corr_0006",
+      "holder": "c3",
+      "belief_id": "belief_0003",
+      "before": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_suspected",
+          "certainty": "heard",
+          "intensity": 1,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.384
+      },
+      "after": {
+        "claim": {
+          "place": "lab",
+          "time": 0,
+          "intent": "fixture_authorized",
+          "certainty": "seen",
+          "intensity": 0,
+          "tone": "neutral",
+          "actor": "c5",
+          "act": "fixture_transfer",
+          "object": "fixture_item"
+        },
+        "confidence": 0.6080000000000001
+      },
+      "evidence": {
+        "kind": "msg",
+        "id": "msg_0012"
+      },
+      "tick": 18
+    }
+  ]
+}

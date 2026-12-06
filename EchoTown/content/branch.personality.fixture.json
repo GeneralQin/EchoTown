@@ -1,0 +1,57 @@
+{
+  "facts": [
+    {
+      "fact_id": "resignation_register_fixture",
+      "tick": 0,
+      "claim": {
+        "actor": "mayor",
+        "act": "档案登记",
+        "object": "钟楼管理员的辞职申请提交日期记载为三天前"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "fact_id": "resignation_register_fixture",
+      "holder": "resident",
+      "slots": ["actor", "act", "object"],
+      "certainty": "heard",
+      "confidence": 0.8
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "resignation_register_copy",
+      "fact_id": "resignation_register_fixture",
+      "holder": "teacher",
+      "place": "square",
+      "known": true,
+      "available_tick": 0,
+      "description": "查阅广场可访问的档案登记副本，核实辞职申请日期的记载",
+      "slots": ["actor", "act", "object"],
+      "confidence": 0.95
+    }
+  ],
+  "allowed_action_types": ["wait", "share", "verify"],
+  "actions": [],
+  "decision_preferences": {},
+  "candidate_preferences": [
+    {
+      "type": "verify",
+      "target": "resignation_register_copy",
+      "weights": {"A": 0.2, "R": -0.6, "T": -0.3, "D": 0.8, "C": 0.2, "E": -0.1}
+    },
+    {
+      "type": "share",
+      "target": "mayor",
+      "source_claim": {
+        "actor": "mayor",
+        "act": "档案登记",
+        "object": "钟楼管理员的辞职申请提交日期记载为三天前"
+      },
+      "weights": {"A": 0.4, "R": 0.8, "T": 0.25, "D": -0.5, "C": -0.5, "E": 0.2}
+    }
+  ],
+  "end_condition": null,
+  "max_decisions": 15
+}

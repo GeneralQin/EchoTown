@@ -1,0 +1,21 @@
+{
+  "selected_option_id": "share:belief_0001:c2",
+  "judgments": [
+    {
+      "about": "c5",
+      "stance": "neutral",
+      "score": 0.6,
+      "basis": [
+        "belief_0001"
+      ]
+    }
+  ],
+  "basis": [
+    "belief_0001"
+  ],
+  "trait_keys": [
+    "fixture_care",
+    "fixture_energy"
+  ],
+  "explanation": "规则备用：依据当前性格及局部信息，选择候选 share:belief_0001:c2。"
+}

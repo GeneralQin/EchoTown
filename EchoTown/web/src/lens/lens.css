@@ -1,0 +1,177 @@
+/* EchoTown 透视镜组件样式。B 交付；仅依赖类名，不依赖全局框架。 */
+
+.lens {
+  --lens-bg: #0f1420;
+  --lens-panel: #171e2e;
+  --lens-panel-2: #1d2740;
+  --lens-line: #2a3550;
+  --lens-text: #e6ecf7;
+  --lens-text-dim: #97a3bd;
+  --lens-live: #2fbf71;
+  --lens-rules: #e8a13c;
+  --lens-accent: #4f8ef7;
+  --lens-danger: #e05c5c;
+  --lens-radius: 10px;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--lens-text);
+  font-size: 13px;
+  line-height: 1.55;
+  box-sizing: border-box;
+}
+.lens *,
+.lens *::before,
+.lens *::after { box-sizing: border-box; }
+
+.lens h3 { margin: 0; font-size: 14px; }
+.lens h4 { margin: 0 0 6px; font-size: 13px; color: var(--lens-text); }
+.lens p { margin: 4px 0; }
+
+/* ---------- 徽标 ---------- */
+.lens-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  background: var(--lens-panel-2);
+  color: var(--lens-text-dim);
+}
+.lens-badge--live { background: rgba(47, 191, 113, 0.16); color: var(--lens-live); border-color: rgba(47, 191, 113, 0.5); }
+.lens-badge--rules { background: rgba(232, 161, 60, 0.16); color: var(--lens-rules); border-color: rgba(232, 161, 60, 0.5); }
+.lens-badge--phase-branch { background: rgba(79, 142, 247, 0.16); color: var(--lens-accent); border-color: rgba(79, 142, 247, 0.5); }
+.lens-badge--danger { background: rgba(224, 92, 92, 0.14); color: var(--lens-danger); border-color: rgba(224, 92, 92, 0.5); }
+.lens-badge--dim { opacity: 0.85; }
+.lens-badge--waiting-pulse { animation: lens-pulse 1.2s ease-in-out infinite; }
+@keyframes lens-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+/* ---------- 面板与网格 ---------- */
+.lens-panel {
+  background: var(--lens-panel);
+  border: 1px solid var(--lens-line);
+  border-radius: var(--lens-radius);
+  padding: 12px 14px;
+}
+.lens-panel + .lens-panel { margin-top: 10px; }
+.lens-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.lens-section-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.lens-section-title .lens-sub { color: var(--lens-text-dim); font-size: 12px; }
+
+/* ---------- 条目 ---------- */
+.lens-item {
+  background: var(--lens-panel-2);
+  border: 1px solid var(--lens-line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+}
+.lens-item--dim { opacity: 0.55; }
+.lens-item-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px; }
+.lens-mono { font-family: Consolas, monospace; font-size: 12px; color: var(--lens-text-dim); }
+.lens-dim-text { color: var(--lens-text-dim); }
+.lens-small { font-size: 12px; }
+.lens-empty { padding: 10px; text-align: center; color: var(--lens-text-dim); border: 1px dashed var(--lens-line); border-radius: 8px; }
+.lens-warn {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(232, 161, 60, 0.12);
+  border: 1px solid rgba(232, 161, 60, 0.45);
+  color: var(--lens-rules);
+}
+.lens-note { padding: 8px 10px; border-radius: 8px; background: rgba(79, 142, 247, 0.1); border: 1px solid rgba(79, 142, 247, 0.35); color: var(--lens-text-dim); }
+.lens-kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
+.lens-kv dt { color: var(--lens-text-dim); }
+.lens-kv dd { margin: 0; }
+
+/* ---------- 性格条 ---------- */
+.lens-trait-row { margin-bottom: 10px; }
+.lens-trait-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.lens-trait-name { font-weight: 600; }
+.lens-trait-scale { color: var(--lens-text-dim); font-size: 11px; }
+.lens-bar-group { display: grid; gap: 3px; margin-top: 4px; }
+.lens-bar-line { display: grid; grid-template-columns: 88px 1fr 52px; gap: 8px; align-items: center; font-size: 12px; }
+.lens-bar-line-label { color: var(--lens-text-dim); text-align: right; }
+.lens-bar-track { height: 8px; border-radius: 4px; background: #101625; overflow: hidden; position: relative; }
+.lens-bar-fill { height: 100%; border-radius: 4px; }
+.lens-bar-fill--base { background: #5a6b8f; }
+.lens-bar-fill--current { background: linear-gradient(90deg, #4f8ef7, #7db4ff); }
+.lens-bar-fill--branch { background: #9a7df0; }
+.lens-bar-line-value { color: var(--lens-text-dim); font-family: Consolas, monospace; }
+
+.lens-delta { font-family: Consolas, monospace; }
+.lens-delta--up { color: var(--lens-live); }
+.lens-delta--down { color: var(--lens-danger); }
+.lens-delta--none { color: var(--lens-text-dim); }
+
+/* ---------- 对比（纠错/变化前后） ---------- */
+.lens-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lens-compare-side { border: 1px solid var(--lens-line); border-radius: 8px; padding: 6px 8px; background: var(--lens-panel-2); }
+.lens-compare-side--before { border-color: rgba(224, 92, 92, 0.4); }
+.lens-compare-side--after { border-color: rgba(47, 191, 113, 0.4); }
+.lens-compare-title { font-size: 12px; color: var(--lens-text-dim); margin-bottom: 4px; }
+
+/* ---------- 传播链 ---------- */
+.lens-hop { border-left: 3px solid var(--lens-accent); }
+.lens-hop--faithful { border-left-color: var(--lens-live); }
+.lens-diff-chip {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 2px 8px;
+  margin: 2px 4px 2px 0;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: Consolas, monospace;
+  background: rgba(224, 92, 92, 0.12);
+  border: 1px solid rgba(224, 92, 92, 0.4);
+}
+.lens-diff-chip--neutral { background: rgba(151, 163, 189, 0.1); border-color: var(--lens-line); }
+.lens-slot-tag { color: var(--lens-accent); }
+.lens-arrow { color: var(--lens-text-dim); }
+
+/* ---------- 日志 ---------- */
+.lens-log-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.lens-log-filters select, .lens-log-filters input {
+  background: var(--lens-panel-2);
+  color: var(--lens-text);
+  border: 1px solid var(--lens-line);
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 12px;
+}
+.lens-log-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.lens-log-table th, .lens-log-table td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--lens-line); vertical-align: top; }
+.lens-log-table th { color: var(--lens-text-dim); font-weight: 500; white-space: nowrap; }
+.lens-log-table tr:hover td { background: rgba(79, 142, 247, 0.06); }
+.lens-log-scroll { max-height: 360px; overflow-y: auto; }
+
+/* ---------- Tabs / 角色切换 ---------- */
+.lens-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.lens-tab {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--lens-line);
+  background: var(--lens-panel-2);
+  color: var(--lens-text-dim);
+  cursor: pointer;
+  font-size: 12px;
+}
+.lens-tab--active { color: var(--lens-text); border-color: var(--lens-accent); background: rgba(79, 142, 247, 0.15); }
+
+/* ---------- 候选行动 ---------- */
+.lens-option {
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--lens-line);
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  margin: 2px 4px 2px 0;
+  display: inline-block;
+}
+.lens-option--selected { border-color: var(--lens-live); color: var(--lens-live); background: rgba(47, 191, 113, 0.12); }
+
+.lens-details { margin-top: 6px; color: var(--lens-text-dim); font-size: 12px; }
+.lens-details summary { cursor: pointer; color: var(--lens-accent); outline: none; }
+.lens-details[open] summary { margin-bottom: 4px; }

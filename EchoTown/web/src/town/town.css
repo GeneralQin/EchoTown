@@ -1,0 +1,52 @@
+.echo-town h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.echo-town__canvas {
+  width: 100%;
+  aspect-ratio: 2;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #14252b;
+}
+
+.echo-town__game {
+  width: 100%;
+  height: 100%;
+}
+
+.echo-town__residents {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  list-style: none;
+}
+
+.echo-town__resident {
+  display: grid;
+  gap: 0.15rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid #59776c;
+  border-radius: 0.55rem;
+  background: #1c3434;
+  color: #f6f8ee;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.echo-town__resident span {
+  color: #d4e6dc;
+  font-size: 0.82rem;
+}
+
+.echo-town__resident[aria-pressed='true'],
+.echo-town__resident:focus-visible {
+  outline: 2px solid #a9d9cb;
+  outline-offset: 2px;
+}

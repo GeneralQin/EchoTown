@@ -1,0 +1,2528 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LensView",
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "phase": {
+      "enum": [
+        "waiting",
+        "main",
+        "branch",
+        "finished"
+      ]
+    },
+    "char": {
+      "type": "object",
+      "properties": {
+        "char_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "persona_zh": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "traits": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "base_traits": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "branch_start_traits": {
+          "anyOf": [
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "owner_player_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "controller": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "char_id",
+        "name",
+        "role",
+        "persona_zh",
+        "tags",
+        "traits",
+        "location",
+        "base_traits",
+        "branch_start_traits",
+        "owner_player_id",
+        "controller"
+      ],
+      "additionalProperties": false
+    },
+    "trait_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "change_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "char_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "choice_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "before": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "after": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "requested_delta": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            }
+          },
+          "tick": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "change_id",
+          "char_id",
+          "choice_id",
+          "before",
+          "after",
+          "requested_delta",
+          "tick"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "own_choices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "choice_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "run_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "player_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "char_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "node_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "option_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "tick": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "choice_id",
+          "run_id",
+          "player_id",
+          "char_id",
+          "node_id",
+          "option_id",
+          "request_id",
+          "tick",
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "beliefs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "belief_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "holder": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "claim": {
+            "type": "object",
+            "properties": {
+              "actor": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "act": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "object": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "place": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "time": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "intent": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "certainty": {
+                "enum": [
+                  "seen",
+                  "heard",
+                  "guess"
+                ]
+              },
+              "intensity": {
+                "type": "integer",
+                "enum": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "tone": {
+                "enum": [
+                  "neutral",
+                  "negative"
+                ]
+              }
+            },
+            "required": [
+              "actor",
+              "act",
+              "object",
+              "place",
+              "time",
+              "intent",
+              "certainty",
+              "intensity",
+              "tone"
+            ],
+            "additionalProperties": false
+          },
+          "kind": {
+            "enum": [
+              "observed",
+              "heard",
+              "inferred"
+            ]
+          },
+          "source_msg": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_char": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "trust_in_source": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "status": {
+            "enum": [
+              "active",
+              "superseded"
+            ]
+          },
+          "created_tick": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "updated_tick": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "claim_text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "belief_id",
+          "holder",
+          "claim",
+          "kind",
+          "source_msg",
+          "source_char",
+          "depth",
+          "confidence",
+          "trust_in_source",
+          "status",
+          "created_tick",
+          "updated_tick",
+          "claim_text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "judgments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "judgment_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "holder": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "about": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "stance": {
+            "enum": [
+              "trust",
+              "neutral",
+              "suspect"
+            ]
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "basis": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "decision_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "tick": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "judgment_id",
+          "holder",
+          "about",
+          "stance",
+          "score",
+          "basis",
+          "decision_id",
+          "tick"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "experiences": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "choice"
+              },
+              "choice_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "label": {
+                "type": "string"
+              },
+              "before": {
+                "type": "object",
+                "minProperties": 1,
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "additionalProperties": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "after": {
+                "type": "object",
+                "minProperties": 1,
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "additionalProperties": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            },
+            "required": [
+              "kind",
+              "choice_id",
+              "label",
+              "before",
+              "after"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "observation"
+              },
+              "observation_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "claim": {
+                "type": "object",
+                "properties": {
+                  "actor": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "act": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "object": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "place": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "time": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "intent": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "certainty": {
+                    "enum": [
+                      "seen",
+                      "heard",
+                      "guess"
+                    ]
+                  },
+                  "intensity": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1,
+                      2
+                    ]
+                  },
+                  "tone": {
+                    "enum": [
+                      "neutral",
+                      "negative"
+                    ]
+                  }
+                },
+                "required": [
+                  "actor",
+                  "act",
+                  "object",
+                  "place",
+                  "time",
+                  "intent",
+                  "certainty",
+                  "intensity",
+                  "tone"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "kind",
+              "observation_id",
+              "claim"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "main_observation"
+              },
+              "observation_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "holder": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "node_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10000
+              },
+              "epistemic_status": {
+                "const": "presented_content_not_verified_truth"
+              },
+              "tick": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "kind",
+              "observation_id",
+              "holder",
+              "node_id",
+              "text",
+              "epistemic_status",
+              "tick"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "message"
+              },
+              "msg_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "from": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "claim": {
+                "type": "object",
+                "properties": {
+                  "actor": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "act": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "object": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "place": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "time": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "intent": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "certainty": {
+                    "enum": [
+                      "seen",
+                      "heard",
+                      "guess"
+                    ]
+                  },
+                  "intensity": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1,
+                      2
+                    ]
+                  },
+                  "tone": {
+                    "enum": [
+                      "neutral",
+                      "negative"
+                    ]
+                  }
+                },
+                "required": [
+                  "actor",
+                  "act",
+                  "object",
+                  "place",
+                  "time",
+                  "intent",
+                  "certainty",
+                  "intensity",
+                  "tone"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "kind",
+              "msg_id",
+              "from",
+              "claim"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "action"
+              },
+              "action_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "type": {
+                "enum": [
+                  "wait",
+                  "share",
+                  "verify",
+                  "move",
+                  "act",
+                  "finish"
+                ]
+              },
+              "option_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "target": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "result": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "waited": {
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "waited"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "msg_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "listener_belief": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      }
+                    },
+                    "required": [
+                      "msg_id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "evidence_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "belief_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      }
+                    },
+                    "required": [
+                      "evidence_id",
+                      "belief_id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "before": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "after": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      }
+                    },
+                    "required": [
+                      "before",
+                      "after"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "resource": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "before": {
+                        "type": "number"
+                      },
+                      "after": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "resource",
+                      "before",
+                      "after"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "completed": {
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "completed"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "action_id",
+              "type",
+              "result"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "latest_decision": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "decision_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "attempt": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "actor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "context_revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "traits_used": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "belief_ids_used": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            },
+            "allowed_option_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            },
+            "proposal": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "selected_option_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "judgments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "about": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "stance": {
+                            "enum": [
+                              "trust",
+                              "neutral",
+                              "suspect"
+                            ]
+                          },
+                          "score": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "basis": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 160
+                            }
+                          }
+                        },
+                        "required": [
+                          "about",
+                          "stance",
+                          "score",
+                          "basis"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 20
+                    },
+                    "basis": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "maxItems": 100
+                    },
+                    "trait_keys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      }
+                    },
+                    "explanation": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "required": [
+                    "selected_option_id",
+                    "judgments",
+                    "basis",
+                    "trait_keys",
+                    "explanation"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "decision_source": {
+              "enum": [
+                "llm",
+                "rules",
+                "replay"
+              ]
+            },
+            "explanation_source": {
+              "enum": [
+                "llm",
+                "template",
+                "llm_from_state"
+              ]
+            },
+            "validation_status": {
+              "enum": [
+                "accepted",
+                "rejected",
+                "stale"
+              ]
+            },
+            "rejection_reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "executed_action_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tick": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "decision_input_summary": {
+              "type": "object",
+              "properties": {
+                "traits": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "belief_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "allowed_option_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                }
+              },
+              "required": [
+                "traits",
+                "belief_ids",
+                "allowed_option_ids"
+              ],
+              "additionalProperties": false
+            },
+            "candidate_requirements": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                }
+              }
+            },
+            "candidate_trait_weights": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "additionalProperties": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "additionalProperties": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                }
+              }
+            },
+            "rule_scores": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "option_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "score": {
+                    "type": "number"
+                  },
+                  "factors": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "required": [
+                  "option_id",
+                  "score",
+                  "factors"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "decision_id",
+            "attempt",
+            "actor",
+            "context_revision",
+            "traits_used",
+            "belief_ids_used",
+            "allowed_option_ids",
+            "proposal",
+            "decision_source",
+            "explanation_source",
+            "validation_status",
+            "rejection_reason",
+            "executed_action_id",
+            "tick"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "validation_status": {
+                    "enum": [
+                      "rejected",
+                      "stale"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "executed_action_id": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "next_action": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "actor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "type": {
+              "enum": [
+                "wait",
+                "share",
+                "verify",
+                "move",
+                "act",
+                "finish"
+              ]
+            },
+            "target": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "place": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "source_belief": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "because": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            },
+            "decision_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "decision_source": {
+              "enum": [
+                "llm",
+                "rules",
+                "replay"
+              ]
+            },
+            "tick": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "status": {
+              "enum": [
+                "planned",
+                "executed",
+                "cancelled"
+              ]
+            },
+            "result": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "waited": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "waited"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "msg_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "listener_belief": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    }
+                  },
+                  "required": [
+                    "msg_id"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "evidence_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "belief_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    }
+                  },
+                  "required": [
+                    "evidence_id",
+                    "belief_id"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "before": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "after": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    }
+                  },
+                  "required": [
+                    "before",
+                    "after"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "resource": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "before": {
+                      "type": "number"
+                    },
+                    "after": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "resource",
+                    "before",
+                    "after"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "completed": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "completed"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "required": [],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "action_id",
+            "actor",
+            "type",
+            "target",
+            "place",
+            "source_belief",
+            "because",
+            "decision_id",
+            "decision_source",
+            "tick",
+            "status",
+            "result"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "recent_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tick": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "phase": {
+            "enum": [
+              "waiting",
+              "main",
+              "branch",
+              "finished"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "live",
+              "rules"
+            ]
+          },
+          "llm_used": {
+            "type": "boolean"
+          },
+          "type": {
+            "enum": [
+              "phase_change",
+              "player_ready",
+              "player_choice",
+              "trait_change",
+              "handoff",
+              "observe",
+              "message",
+              "belief_change",
+              "judgment",
+              "decision",
+              "action",
+              "correction",
+              "llm_fallback",
+              "control"
+            ]
+          },
+          "payload": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "seq",
+          "revision",
+          "tick",
+          "phase",
+          "mode",
+          "llm_used",
+          "type",
+          "payload"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "properties": {
+              "type": {
+                "const": "trait_change"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "change_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "char_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "choice_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "before": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "additionalProperties": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "after": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "additionalProperties": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "requested_delta": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "additionalProperties": {
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
+                    }
+                  },
+                  "tick": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "change_id",
+                  "char_id",
+                  "choice_id",
+                  "before",
+                  "after",
+                  "requested_delta",
+                  "tick"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "judgment"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "judgment_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "holder": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "about": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "stance": {
+                    "enum": [
+                      "trust",
+                      "neutral",
+                      "suspect"
+                    ]
+                  },
+                  "score": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "basis": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    }
+                  },
+                  "decision_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "tick": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "judgment_id",
+                  "holder",
+                  "about",
+                  "stance",
+                  "score",
+                  "basis",
+                  "decision_id",
+                  "tick"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "correction"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "corr_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "holder": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "belief_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "before": {
+                    "type": "object",
+                    "properties": {
+                      "claim": {
+                        "type": "object",
+                        "properties": {
+                          "actor": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "act": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "object": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "place": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "time": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "intent": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "certainty": {
+                            "enum": [
+                              "seen",
+                              "heard",
+                              "guess"
+                            ]
+                          },
+                          "intensity": {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1,
+                              2
+                            ]
+                          },
+                          "tone": {
+                            "enum": [
+                              "neutral",
+                              "negative"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "actor",
+                          "act",
+                          "object",
+                          "place",
+                          "time",
+                          "intent",
+                          "certainty",
+                          "intensity",
+                          "tone"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "confidence": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "claim",
+                      "confidence"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "after": {
+                    "type": "object",
+                    "properties": {
+                      "claim": {
+                        "type": "object",
+                        "properties": {
+                          "actor": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "act": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "object": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "place": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "time": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "intent": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "certainty": {
+                            "enum": [
+                              "seen",
+                              "heard",
+                              "guess"
+                            ]
+                          },
+                          "intensity": {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1,
+                              2
+                            ]
+                          },
+                          "tone": {
+                            "enum": [
+                              "neutral",
+                              "negative"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "actor",
+                          "act",
+                          "object",
+                          "place",
+                          "time",
+                          "intent",
+                          "certainty",
+                          "intensity",
+                          "tone"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "confidence": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "claim",
+                      "confidence"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "evidence": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "observation",
+                          "msg"
+                        ]
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "tick": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "corr_id",
+                  "holder",
+                  "belief_id",
+                  "before",
+                  "after",
+                  "evidence",
+                  "tick"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "phase_change"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "before": {
+                    "enum": [
+                      "waiting",
+                      "main",
+                      "branch",
+                      "finished"
+                    ]
+                  },
+                  "after": {
+                    "enum": [
+                      "waiting",
+                      "main",
+                      "branch",
+                      "finished"
+                    ]
+                  },
+                  "node_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "choice_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "before",
+                  "after",
+                  "node_id",
+                  "choice_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "belief_change"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "char_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "belief_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "before": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "belief_id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "holder": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "claim": {
+                            "type": "object",
+                            "properties": {
+                              "actor": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "act": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "object": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              "place": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 160
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "time": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "minimum": 0
+                              },
+                              "intent": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 160
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "certainty": {
+                                "enum": [
+                                  "seen",
+                                  "heard",
+                                  "guess"
+                                ]
+                              },
+                              "intensity": {
+                                "type": "integer",
+                                "enum": [
+                                  0,
+                                  1,
+                                  2
+                                ]
+                              },
+                              "tone": {
+                                "enum": [
+                                  "neutral",
+                                  "negative"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "actor",
+                              "act",
+                              "object",
+                              "place",
+                              "time",
+                              "intent",
+                              "certainty",
+                              "intensity",
+                              "tone"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "kind": {
+                            "enum": [
+                              "observed",
+                              "heard",
+                              "inferred"
+                            ]
+                          },
+                          "source_msg": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "source_char": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "depth": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "confidence": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "trust_in_source": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "status": {
+                            "enum": [
+                              "active",
+                              "superseded"
+                            ]
+                          },
+                          "created_tick": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "updated_tick": {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "belief_id",
+                          "holder",
+                          "claim",
+                          "kind",
+                          "source_msg",
+                          "source_char",
+                          "depth",
+                          "confidence",
+                          "trust_in_source",
+                          "status",
+                          "created_tick",
+                          "updated_tick"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "after": {
+                    "type": "object",
+                    "properties": {
+                      "belief_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "holder": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "claim": {
+                        "type": "object",
+                        "properties": {
+                          "actor": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "act": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "object": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "place": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "time": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "intent": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "certainty": {
+                            "enum": [
+                              "seen",
+                              "heard",
+                              "guess"
+                            ]
+                          },
+                          "intensity": {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1,
+                              2
+                            ]
+                          },
+                          "tone": {
+                            "enum": [
+                              "neutral",
+                              "negative"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "actor",
+                          "act",
+                          "object",
+                          "place",
+                          "time",
+                          "intent",
+                          "certainty",
+                          "intensity",
+                          "tone"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "kind": {
+                        "enum": [
+                          "observed",
+                          "heard",
+                          "inferred"
+                        ]
+                      },
+                      "source_msg": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "source_char": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "depth": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "confidence": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "trust_in_source": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "status": {
+                        "enum": [
+                          "active",
+                          "superseded"
+                        ]
+                      },
+                      "created_tick": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "updated_tick": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "belief_id",
+                      "holder",
+                      "claim",
+                      "kind",
+                      "source_msg",
+                      "source_char",
+                      "depth",
+                      "confidence",
+                      "trust_in_source",
+                      "status",
+                      "created_tick",
+                      "updated_tick"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "trigger": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "observation",
+                          "msg"
+                        ]
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "required": [
+                  "char_id",
+                  "belief_id",
+                  "before",
+                  "after",
+                  "trigger"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "run_id",
+    "phase",
+    "char",
+    "trait_changes",
+    "own_choices",
+    "beliefs",
+    "judgments",
+    "latest_decision",
+    "next_action",
+    "recent_changes"
+  ],
+  "additionalProperties": false
+}

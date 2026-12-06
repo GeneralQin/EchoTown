@@ -1,0 +1,810 @@
+{
+  "content_id": "echotown_mainline_v1",
+  "title": "回声镇主线与性格矩阵",
+  "status": "mainline_confirmed_branch_content_not_supplied",
+  "trait_schema": [
+    {
+      "key": "A",
+      "name": "利他倾向",
+      "low": "个人利益优先",
+      "high": "集体利益优先",
+      "description": "低值：个人利益优先；高值：集体利益优先。游戏行为维度，数值0～1。"
+    },
+    {
+      "key": "R",
+      "name": "风险偏好",
+      "low": "保守",
+      "high": "激进",
+      "description": "低值：保守；高值：激进。游戏行为维度，数值0～1。"
+    },
+    {
+      "key": "T",
+      "name": "信任倾向",
+      "low": "怀疑",
+      "high": "信任",
+      "description": "低值：怀疑；高值：信任。游戏行为维度，数值0～1。"
+    },
+    {
+      "key": "D",
+      "name": "决策",
+      "low": "感性",
+      "high": "理性",
+      "description": "低值：感性；高值：理性。游戏行为维度，数值0～1。"
+    },
+    {
+      "key": "C",
+      "name": "自主倾向",
+      "low": "服从",
+      "high": "独立",
+      "description": "低值：服从；高值：独立。游戏行为维度，数值0～1。"
+    },
+    {
+      "key": "E",
+      "name": "情绪与冲突应对",
+      "low": "回避缓和",
+      "high": "直接对抗",
+      "description": "低值：回避缓和；高值：直接对抗。游戏行为维度，数值0～1。"
+    }
+  ],
+  "characters": [
+    {
+      "char_id": "mayor",
+      "name": "镇长",
+      "role": "镇长",
+      "persona_zh": "回声镇的镇长。只使用自己实际获得的信息，不将传闻视为已证实事实。",
+      "tags": [
+        "ai"
+      ],
+      "base_traits": {
+        "A": 0.7,
+        "R": 0.4,
+        "T": 0.5,
+        "D": 0.3,
+        "C": 0.8,
+        "E": 0.5
+      },
+      "location": "square"
+    },
+    {
+      "char_id": "guard",
+      "name": "守卫",
+      "role": "守卫",
+      "persona_zh": "回声镇的守卫。只使用自己实际获得的信息，不将传闻视为已证实事实。",
+      "tags": [
+        "ai"
+      ],
+      "base_traits": {
+        "A": 0.9,
+        "R": 0.4,
+        "T": 0.5,
+        "D": 0.3,
+        "C": 0.2,
+        "E": 0.5
+      },
+      "location": "square"
+    },
+    {
+      "char_id": "resident",
+      "name": "居民",
+      "role": "居民",
+      "persona_zh": "回声镇的居民。只使用自己实际获得的信息，不将传闻视为已证实事实。",
+      "tags": [
+        "player_selectable"
+      ],
+      "base_traits": {
+        "A": 0.4,
+        "R": 0.5,
+        "T": 0.5,
+        "D": 0.5,
+        "C": 0.5,
+        "E": 0.5
+      },
+      "location": "square"
+    },
+    {
+      "char_id": "teacher",
+      "name": "教师",
+      "role": "教师",
+      "persona_zh": "回声镇的教师。只使用自己实际获得的信息，不将传闻视为已证实事实。",
+      "tags": [
+        "player_selectable"
+      ],
+      "base_traits": {
+        "A": 0.5,
+        "R": 0.6,
+        "T": 0.5,
+        "D": 0.5,
+        "C": 0.5,
+        "E": 0.5
+      },
+      "location": "square"
+    },
+    {
+      "char_id": "doctor",
+      "name": "医生",
+      "role": "医生",
+      "persona_zh": "回声镇的医生。只使用自己实际获得的信息，不将传闻视为已证实事实。",
+      "tags": [
+        "ai"
+      ],
+      "base_traits": {
+        "A": 0.8,
+        "R": 0.6,
+        "T": 0.4,
+        "D": 0.3,
+        "C": 0.5,
+        "E": 0.5
+      },
+      "location": "square"
+    }
+  ],
+  "player_character_ids": [
+    "resident",
+    "teacher"
+  ],
+  "locations": [
+    "square",
+    "archive",
+    "town_hall",
+    "clinic",
+    "guard_post"
+  ],
+  "main": {
+    "start_node_id": "part_1",
+    "opening_observations": [
+      {
+        "observation_key": "prologue",
+        "holders": [
+          "resident",
+          "teacher"
+        ],
+        "text": "每天晚上 21:00,回声镇中心的钟楼都会响起七声钟响。 \n但今天,钟声没有响。 \n21:02,你的手机突然收到一则短信: \n“请不要相信今晚的公告。 \n找到旧档案馆,找到那份被删掉的记录。 \n还有,不要告诉镇⻓。” \n随后,镇政府发布公告: \n“今晚钟楼设备发生故障,请各位居⺠不要传播未经证实的信息。 \n旧档案馆因设备检修暂停开放。 \n请居⺠保持正常生活秩序。” \n然而,玩家很快发现,镇上的人对这件事情有着截然不同的解释。 \n有人说钟楼管理员失踪了。 \n有人说短信是某某的恶作剧。 \n有人说镇⻓正在掩盖某件事情。 \n还有人认为,这只是一次普通的设备故障。"
+      }
+    ],
+    "nodes": [
+      {
+        "node_id": "part_1",
+        "prompt": "玩家来到广场。",
+        "required_players": [
+          "resident",
+          "teacher"
+        ],
+        "options_by_player": {
+          "resident": [
+            {
+              "option_id": "A",
+              "label": "相信镇政府的公告,等待进一步通知。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": -0.03,
+                "T": 0.03,
+                "D": 0.0,
+                "C": -0.03,
+                "E": 0.0
+              }
+            },
+            {
+              "option_id": "B",
+              "label": "相信短信,准备前往档案馆。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": 0.06,
+                "T": 0.03,
+                "D": -0.03,
+                "C": 0.03,
+                "E": 0.0
+              }
+            },
+            {
+              "option_id": "C",
+              "label": "询问周围居⺠,收集更多说法。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": 0.0,
+                "T": 0.03,
+                "D": 0.03,
+                "C": 0.0,
+                "E": 0.0
+              }
+            },
+            {
+              "option_id": "D",
+              "label": "寻找录音的原始来源,判断其真实性。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": 0.0,
+                "T": -0.03,
+                "D": 0.06,
+                "C": 0.03,
+                "E": 0.0
+              }
+            }
+          ],
+          "teacher": [
+            {
+              "option_id": "A",
+              "label": "相信镇政府的公告,等待进一步通知。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": -0.03,
+                "T": 0.03,
+                "D": 0.0,
+                "C": -0.03,
+                "E": 0.0
+              }
+            },
+            {
+              "option_id": "B",
+              "label": "相信短信,准备前往档案馆。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": 0.06,
+                "T": 0.03,
+                "D": -0.03,
+                "C": 0.03,
+                "E": 0.0
+              }
+            },
+            {
+              "option_id": "C",
+              "label": "询问周围居⺠,收集更多说法。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": 0.0,
+                "T": 0.03,
+                "D": 0.03,
+                "C": 0.0,
+                "E": 0.0
+              }
+            },
+            {
+              "option_id": "D",
+              "label": "寻找录音的原始来源,判断其真实性。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": 0.0,
+                "T": -0.03,
+                "D": 0.06,
+                "C": 0.03,
+                "E": 0.0
+              }
+            }
+          ]
+        },
+        "next_node_id": "part_2",
+        "observations": [
+          {
+            "observation_key": "part_1_presented",
+            "holders": [
+              "resident",
+              "teacher"
+            ],
+            "text": "玩家来到广场。"
+          }
+        ]
+      },
+      {
+        "node_id": "part_2",
+        "prompt": "前往档案馆的途中,玩家遇到一位老人。\n老人说自己是钟楼管理员的朋友,知道一些内幕,但需要玩家先帮他把散落的物品送\n回商店。\n与此同时,玩家手机收到陌生人的消息:\n“不要浪费时间,你只有十分钟。”",
+        "required_players": [
+          "resident",
+          "teacher"
+        ],
+        "options_by_player": {
+          "resident": [
+            {
+              "option_id": "A",
+              "label": "先帮助老人,再去档案馆。",
+              "trait_delta": {
+                "A": 0.06,
+                "R": -0.03,
+                "T": 0.03,
+                "D": 0.0,
+                "C": 0.0,
+                "E": 0.0
+              }
+            },
+            {
+              "option_id": "B",
+              "label": "向老人询问情报,确认有价值后再帮助。",
+              "trait_delta": {
+                "A": 0.03,
+                "R": 0.0,
+                "T": -0.03,
+                "D": 0.06,
+                "C": 0.03,
+                "E": 0.0
+              }
+            },
+            {
+              "option_id": "C",
+              "label": "拒绝帮助,优先完成自己的目标。",
+              "trait_delta": {
+                "A": -0.06,
+                "R": 0.03,
+                "T": 0.0,
+                "D": 0.03,
+                "C": 0.03,
+                "E": 0.0
+              }
+            },
+            {
+              "option_id": "D",
+              "label": "联系其他居⺠,请他们帮忙。",
+              "trait_delta": {
+                "A": 0.03,
+                "R": 0.0,
+                "T": 0.03,
+                "D": 0.0,
+                "C": 0.0,
+                "E": -0.03
+              }
+            }
+          ],
+          "teacher": [
+            {
+              "option_id": "A",
+              "label": "先帮助老人,再去档案馆。",
+              "trait_delta": {
+                "A": 0.06,
+                "R": -0.03,
+                "T": 0.03,
+                "D": 0.0,
+                "C": 0.0,
+                "E": 0.0
+              }
+            },
+            {
+              "option_id": "B",
+              "label": "向老人询问情报,确认有价值后再帮助。",
+              "trait_delta": {
+                "A": 0.03,
+                "R": 0.0,
+                "T": -0.03,
+                "D": 0.06,
+                "C": 0.03,
+                "E": 0.0
+              }
+            },
+            {
+              "option_id": "C",
+              "label": "拒绝帮助,优先完成自己的目标。",
+              "trait_delta": {
+                "A": -0.06,
+                "R": 0.03,
+                "T": 0.0,
+                "D": 0.03,
+                "C": 0.03,
+                "E": 0.0
+              }
+            },
+            {
+              "option_id": "D",
+              "label": "联系其他居⺠,请他们帮忙。",
+              "trait_delta": {
+                "A": 0.03,
+                "R": 0.0,
+                "T": 0.03,
+                "D": 0.0,
+                "C": 0.0,
+                "E": -0.03
+              }
+            }
+          ]
+        },
+        "next_node_id": "part_3",
+        "observations": [
+          {
+            "observation_key": "part_2_presented",
+            "holders": [
+              "resident",
+              "teacher"
+            ],
+            "text": "前往档案馆的途中,玩家遇到一位老人。\n老人说自己是钟楼管理员的朋友,知道一些内幕,但需要玩家先帮他把散落的物品送\n回商店。\n与此同时,玩家手机收到陌生人的消息:\n“不要浪费时间,你只有十分钟。”"
+          }
+        ]
+      },
+      {
+        "node_id": "part_3",
+        "prompt": "玩家进入档案馆,找到一份文件。\n文件显示:钟楼管理员在三天前已经提交辞职申请。\n但是,文件最后的签名日期却是明天。\n与此同时,玩家发现电脑里有一份被加密的录音文件。",
+        "required_players": [
+          "resident",
+          "teacher"
+        ],
+        "options_by_player": {
+          "resident": [
+            {
+              "option_id": "A",
+              "label": "优先研究辞职文件,寻找时间矛盾。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": 0.0,
+                "T": 0.0,
+                "D": 0.06,
+                "C": 0.03,
+                "E": 0.0
+              }
+            },
+            {
+              "option_id": "B",
+              "label": "尝试解密录音,寻找更多线索。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": 0.03,
+                "T": 0.0,
+                "D": 0.03,
+                "C": 0.03,
+                "E": 0.0
+              }
+            },
+            {
+              "option_id": "C",
+              "label": "拍下所有资料,先保存证据。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": -0.03,
+                "T": -0.03,
+                "D": 0.03,
+                "C": 0.06,
+                "E": 0.0
+              }
+            },
+            {
+              "option_id": "D",
+              "label": "直接寻找管理员的私人联系方式。",
+              "trait_delta": {
+                "A": 0.03,
+                "R": 0.03,
+                "T": 0.03,
+                "D": 0.0,
+                "C": 0.03,
+                "E": 0.0
+              }
+            }
+          ],
+          "teacher": [
+            {
+              "option_id": "A",
+              "label": "优先研究辞职文件,寻找时间矛盾。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": 0.0,
+                "T": 0.0,
+                "D": 0.06,
+                "C": 0.03,
+                "E": 0.0
+              }
+            },
+            {
+              "option_id": "B",
+              "label": "尝试解密录音,寻找更多线索。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": 0.03,
+                "T": 0.0,
+                "D": 0.03,
+                "C": 0.03,
+                "E": 0.0
+              }
+            },
+            {
+              "option_id": "C",
+              "label": "拍下所有资料,先保存证据。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": -0.03,
+                "T": -0.03,
+                "D": 0.03,
+                "C": 0.06,
+                "E": 0.0
+              }
+            },
+            {
+              "option_id": "D",
+              "label": "直接寻找管理员的私人联系方式。",
+              "trait_delta": {
+                "A": 0.03,
+                "R": 0.03,
+                "T": 0.03,
+                "D": 0.0,
+                "C": 0.03,
+                "E": 0.0
+              }
+            }
+          ]
+        },
+        "next_node_id": "part_4",
+        "observations": [
+          {
+            "observation_key": "part_3_presented",
+            "holders": [
+              "resident",
+              "teacher"
+            ],
+            "text": "玩家进入档案馆,找到一份文件。\n文件显示:钟楼管理员在三天前已经提交辞职申请。\n但是,文件最后的签名日期却是明天。\n与此同时,玩家发现电脑里有一份被加密的录音文件。",
+            "belief_claims": [
+              {
+                "claim_id": "archive_resignation_filed_date",
+                "claim": {
+                  "actor": "档案馆辞职申请",
+                  "act": "文件记载的钟楼管理员提交日期",
+                  "object": "到访档案馆当天的三天前"
+                }
+              },
+              {
+                "claim_id": "archive_resignation_signature_date",
+                "claim": {
+                  "actor": "档案馆辞职申请",
+                  "act": "文件落款的签名日期",
+                  "object": "到访档案馆当天的次日（明天）"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "node_id": "part_4",
+        "prompt": "就在玩家准备离开档案馆时,镇⻓带着几位居⺠出现。\n镇⻓表示:\n“我们已经调查过了,这件事到此为止。”\n“请你告诉我们你知道些什么。”\n周围居⺠大多表示赞同。\n但其中一名年轻居⺠悄悄对玩家说:\n“我知道他们在隐瞒什么。”",
+        "required_players": [
+          "resident",
+          "teacher"
+        ],
+        "options_by_player": {
+          "resident": [
+            {
+              "option_id": "A",
+              "label": "遵从镇⻓要求,如实陈述。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": -0.03,
+                "T": 0.03,
+                "D": 0.0,
+                "C": -0.06,
+                "E": -0.03
+              }
+            },
+            {
+              "option_id": "B",
+              "label": "拒绝陈述,并要求镇⻓公开解释。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": 0.06,
+                "T": -0.03,
+                "D": 0.03,
+                "C": 0.06,
+                "E": 0.06
+              }
+            },
+            {
+              "option_id": "C",
+              "label": "暂时答应,私下保留备份。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": 0.03,
+                "T": -0.03,
+                "D": 0.06,
+                "C": 0.06,
+                "E": -0.03
+              }
+            },
+            {
+              "option_id": "D",
+              "label": "保持沉默,先观察其他居⺠的反应。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": -0.03,
+                "T": 0.0,
+                "D": 0.03,
+                "C": 0.0,
+                "E": -0.06
+              }
+            }
+          ],
+          "teacher": [
+            {
+              "option_id": "A",
+              "label": "遵从镇⻓要求,如实陈述。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": -0.03,
+                "T": 0.03,
+                "D": 0.0,
+                "C": -0.06,
+                "E": -0.03
+              }
+            },
+            {
+              "option_id": "B",
+              "label": "拒绝陈述,并要求镇⻓公开解释。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": 0.06,
+                "T": -0.03,
+                "D": 0.03,
+                "C": 0.06,
+                "E": 0.06
+              }
+            },
+            {
+              "option_id": "C",
+              "label": "暂时答应,私下保留备份。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": 0.03,
+                "T": -0.03,
+                "D": 0.06,
+                "C": 0.06,
+                "E": -0.03
+              }
+            },
+            {
+              "option_id": "D",
+              "label": "保持沉默,先观察其他居⺠的反应。",
+              "trait_delta": {
+                "A": 0.0,
+                "R": -0.03,
+                "T": 0.0,
+                "D": 0.03,
+                "C": 0.0,
+                "E": -0.06
+              }
+            }
+          ]
+        },
+        "next_node_id": "part_5",
+        "observations": [
+          {
+            "observation_key": "part_4_presented",
+            "holders": [
+              "resident",
+              "teacher"
+            ],
+            "text": "就在玩家准备离开档案馆时,镇⻓带着几位居⺠出现。\n镇⻓表示:\n“我们已经调查过了,这件事到此为止。”\n“请你告诉我们你知道些什么。”\n周围居⺠大多表示赞同。\n但其中一名年轻居⺠悄悄对玩家说:\n“我知道他们在隐瞒什么。”"
+          }
+        ]
+      },
+      {
+        "node_id": "part_5",
+        "prompt": "午夜前,玩家收到最后一条消息:\n“现在,你已经知道得足够多了。”\n“如果真相会让这座小镇陷入混乱,你还会选择公开它吗?”",
+        "required_players": [
+          "resident",
+          "teacher"
+        ],
+        "options_by_player": {
+          "resident": [
+            {
+              "option_id": "A",
+              "label": "公开所有资料,让每个人自己判断。",
+              "trait_delta": {
+                "A": 0.03,
+                "R": 0.06,
+                "T": 0.03,
+                "D": 0.0,
+                "C": 0.06,
+                "E": 0.03
+              }
+            },
+            {
+              "option_id": "B",
+              "label": "先寻找更多证据,确认无误后再公开。",
+              "trait_delta": {
+                "A": 0.03,
+                "R": -0.03,
+                "T": -0.03,
+                "D": 0.06,
+                "C": 0.03,
+                "E": -0.03
+              }
+            },
+            {
+              "option_id": "C",
+              "label": "只告诉值得信任的人。",
+              "trait_delta": {
+                "A": 0.03,
+                "R": 0.0,
+                "T": 0.06,
+                "D": 0.0,
+                "C": 0.0,
+                "E": -0.03
+              }
+            },
+            {
+              "option_id": "D",
+              "label": "不再追查,让这件事到此为止。",
+              "trait_delta": {
+                "A": -0.03,
+                "R": -0.06,
+                "T": 0.0,
+                "D": -0.03,
+                "C": -0.03,
+                "E": -0.06
+              }
+            }
+          ],
+          "teacher": [
+            {
+              "option_id": "A",
+              "label": "公开所有资料,让每个人自己判断。",
+              "trait_delta": {
+                "A": 0.03,
+                "R": 0.06,
+                "T": 0.03,
+                "D": 0.0,
+                "C": 0.06,
+                "E": 0.03
+              }
+            },
+            {
+              "option_id": "B",
+              "label": "先寻找更多证据,确认无误后再公开。",
+              "trait_delta": {
+                "A": 0.03,
+                "R": -0.03,
+                "T": -0.03,
+                "D": 0.06,
+                "C": 0.03,
+                "E": -0.03
+              }
+            },
+            {
+              "option_id": "C",
+              "label": "只告诉值得信任的人。",
+              "trait_delta": {
+                "A": 0.03,
+                "R": 0.0,
+                "T": 0.06,
+                "D": 0.0,
+                "C": 0.0,
+                "E": -0.03
+              }
+            },
+            {
+              "option_id": "D",
+              "label": "不再追查,让这件事到此为止。",
+              "trait_delta": {
+                "A": -0.03,
+                "R": -0.06,
+                "T": 0.0,
+                "D": -0.03,
+                "C": -0.03,
+                "E": -0.06
+              }
+            }
+          ]
+        },
+        "next_node_id": null,
+        "observations": [
+          {
+            "observation_key": "part_5_presented",
+            "holders": [
+              "resident",
+              "teacher"
+            ],
+            "text": "午夜前,玩家收到最后一条消息:\n“现在,你已经知道得足够多了。”\n“如果真相会让这座小镇陷入混乱,你还会选择公开它吗?”"
+          }
+        ]
+      }
+    ]
+  },
+  "memory_transfer": {
+    "own_choices": true,
+    "own_observations": true
+  },
+  "source": "docs/reference/主线（改）.pdf",
+  "decisions": {
+    "initial_traits": "按五角色表给定初始值",
+    "D_direction": "越高越理性",
+    "branch_continuity": "保留各角色亲历信息与选择，继续使用更新后的性格"
+  },
+  "editorial_checks": [
+    "part1选项D提到录音，但序章先出现的是短信，录音在part3才出现；未擅改。",
+    "回声镇/回声城命名并存；未擅改。"
+  ],
+  "implementation_notes": [
+    "主线文本是角色亲历的呈现内容，不等于其中各条消息都是真相。",
+    "本次按原矩阵录入，不自动反转或修订任何选项分值。",
+    "场景位置仅用于接入测试：初始均在广场，主线选项本次不执行移动或分支结果。",
+    "后续分任务事实、证据、合法行动和结局条件仍需内容配置。"
+  ]
+}

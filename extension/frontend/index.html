@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>回声小镇 · 档案馆支线</title>
+<link rel="stylesheet" href="/bridge/town.css">
+<link rel="stylesheet" href="./stream.css?v=relay4">
+<script defer src="./stream.js?v=relay4"></script><script defer src="./branch.js?v=relay4"></script>
+<script defer src="/bridge/seat.js"></script><script type="module" src="/bridge/town.js"></script>
+</head>
+<body><main class="theatre">
+<section class="map" aria-label="小镇地图">
+<div id="branch-town-stage"></div>
+<a class="return" href="/?view=game">‹ 返回原局</a>
+<header class="caption"><span>档案馆支线</span><h1 id="stage-title">档案公告</h1></header>
+</section>
+<aside class="lens" aria-labelledby="lens-title">
+<header class="lens-head"><div class="lens-name"><i class="eye" aria-hidden="true"></i><h2 id="lens-title">AI 透视镜</h2></div>
+<label><select id="role" aria-label="观察角色"><option value="resident">居民视角</option><option value="teacher">教师视角</option></select></label></header>
+<section class="relay" aria-labelledby="relay-heading"><header><h3 id="relay-heading">信息传递</h3><button id="relay-open" type="button" disabled>查看本跳</button></header><div id="relay-screen"><p class="relay-idle">等待第一条消息传出…</p></div></section><div id="feed-window" tabindex="0" aria-label="按时间排列的剧情消息">
+<p id="empty">正在接入小镇…</p><ol id="feed-list" role="log" aria-live="polite" aria-relevant="additions text"></ol>
+</div>
+<footer class="lens-controls"><span id="progress" role="status"></span><button type="button" id="pause" aria-pressed="false">暂停阅读</button><a id="ending" hidden>查看小镇回响</a><button type="button" id="again" hidden>重新观看</button></footer>
+<p id="error" role="alert" hidden></p>
+</aside></main>
+<dialog id="inspector" aria-labelledby="inspect-title"><header><h2 id="inspect-title">失真对照</h2><button id="close" type="button" aria-label="关闭">×</button></header>
+<div id="inspect-body"></div></dialog>
+</body></html>

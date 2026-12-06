@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Claim",
+  "type": "object",
+  "properties": {
+    "actor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "act": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "object": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "place": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "time": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "intent": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "certainty": {
+      "enum": [
+        "seen",
+        "heard",
+        "guess"
+      ]
+    },
+    "intensity": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2
+      ]
+    },
+    "tone": {
+      "enum": [
+        "neutral",
+        "negative"
+      ]
+    }
+  },
+  "required": [
+    "actor",
+    "act",
+    "object",
+    "place",
+    "time",
+    "intent",
+    "certainty",
+    "intensity",
+    "tone"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,15 @@
+:root {
+  font-family: "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif;
+  color: #ece6d8;
+  background: #0a0e1c;
+  color-scheme: dark;
+  font-synthesis: none;
+}
+
+body { margin: 0; min-width: 320px; background: #0a0e1c; }
+button { font: inherit; }
+
+/* 仅开发预览页 /preview/main 使用 */
+.echo-app { max-width: 1080px; padding: 24px clamp(12px, 4vw, 48px) 44px; margin: auto; }
+.echo-app a { color: #ffd68a; }
+.echo-app > a:focus-visible { outline: 3px solid #ffe2a4; outline-offset: 2px; }

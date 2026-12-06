@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DecisionProposal",
+  "type": "object",
+  "properties": {
+    "selected_option_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "judgments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "about": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "stance": {
+            "enum": [
+              "trust",
+              "neutral",
+              "suspect"
+            ]
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "basis": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          }
+        },
+        "required": [
+          "about",
+          "stance",
+          "score",
+          "basis"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 20
+    },
+    "basis": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "maxItems": 100
+    },
+    "trait_keys": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      }
+    },
+    "explanation": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "selected_option_id",
+    "judgments",
+    "basis",
+    "trait_keys",
+    "explanation"
+  ],
+  "additionalProperties": false
+}
