@@ -2,10 +2,12 @@
 
 <div align="center">
   <h1>EchoTown · 回声小镇</h1>
+  <p><a href="https://raw.githubusercontent.com/GeneralQin/EchoTown/main/docs/media/echotown-demo.mp4"><img src="docs/images/title-screen.webp" alt="EchoTown 游戏标题页，月下小镇与五位角色" width="820"></a></p>
   <p>两个人在主线里塑造角色，再从 AI 透视镜追踪一条消息如何被听到、改口，并成为行动依据。</p>
   <p>济客松 Track 03「类脑交互与智能游戏」参赛作品</p>
   <p>
-    <a href="#快速开始"><strong>本地体验</strong></a>
+    <a href="https://raw.githubusercontent.com/GeneralQin/EchoTown/main/docs/media/echotown-demo.mp4"><strong>40 秒实机演示（MP4）</strong></a>
+    · <a href="#快速开始">本地体验</a>
     · <a href="#信息失真系统">信息失真系统</a>
     · <a href="https://github.com/GeneralQin/EchoTown/issues">反馈与讨论</a>
   </p>
