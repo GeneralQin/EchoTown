@@ -85,7 +85,7 @@ node extension/stage/build.cjs
 
 ### 启用模型决策（可选）
 
-直接启动即可玩规则模式。若要体验模型决策，在启动前设置服务商给出的 API 基础地址和模型标识，再加上 `--ask-key`。下面两项需要替换为自己的配置。
+直接启动即可玩规则模式。若要体验模型决策，请选用支持 OpenAI Chat Completions 接口的服务。在启动前设置服务商给出的完整 API 基础地址和模型标识，再加上 `--ask-key`。启动器会在基础地址后拼接 `/chat/completions`，下方的地址和模型需要替换为自己的配置。
 
 ```powershell
 $env:ECHO_LLM_BASE_URL = 'https://your-provider.example/v1'
