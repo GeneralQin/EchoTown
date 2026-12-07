@@ -1,0 +1,45 @@
+name: 构建与测试
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: 获取源码
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 配置 Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: 配置 Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: 安装服务端依赖
+        run: python -m pip install -r EchoTown/server/requirements.txt
+      - name: 安装前端依赖
+        run: npm.cmd --prefix EchoTown/web ci
+      - name: 构建主线前端
+        run: npm.cmd --prefix EchoTown/web run build
+      - name: 构建支线地图
+        run: node extension/stage/build.cjs
+      - name: 主线与引擎单元测试
+        working-directory: EchoTown
+        run: python -B -m unittest discover -s tests
+      - name: 双人主线与支线联动验收
+        run: python -B extension/tests/branch_acceptance.py
+      - name: 模拟模型决策验收
+        run: python -B extension/tests/branch_model_acceptance.py
