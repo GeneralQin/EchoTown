@@ -476,7 +476,7 @@ class ABEngine:
             return fallback, 'rules', RULES_NOTICE, {}, {'reason': 'not_configured'}
         http_status = None
         try:
-            async with asyncio.timeout(AB_TIMEOUT):
+            async with asyncio.timeout(AB_TIMEOUT) as deadline:
                 if self.gateway is None:
                     if self.load_task is None:
                         self.load_task = asyncio.create_task(asyncio.to_thread(_load_gateway, self.root))
@@ -494,7 +494,7 @@ class ABEngine:
                     'recent_experiences': [{'kind': 'observe', 'summary': stage['notice']}],
                 }
                 result = await self.gateway.decide(context)
-                if monotonic() - started >= AB_TIMEOUT:
+                if deadline.expired() or monotonic() - started >= AB_TIMEOUT:
                     raise TimeoutError
                 option = _selected_option(result, set(choices))
                 http_status = 200

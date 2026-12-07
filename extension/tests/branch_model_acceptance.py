@@ -85,7 +85,8 @@ async def check():
                 return actual[3]
 
     ab.gateway = LateGateway()
-    with patch.object(branch, "AB_TIMEOUT", .01):
+    # A coarse clock can still report time remaining after the scheduler cancels the request.
+    with patch.object(branch, "AB_TIMEOUT", .01), patch.object(branch, "monotonic", return_value=0.0):
         late = await decide(teacher)
     assert late[:2] == ("seal_standard", "fallback") and late[-1]["reason"] == "timeout"
     assert ab.gateway.calls == 1
